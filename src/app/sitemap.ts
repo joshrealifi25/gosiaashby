@@ -1,10 +1,40 @@
 import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/constants";
+import { neighborhoods } from "@/data/neighborhoods";
+import { marketUpdates } from "@/data/market-updates";
 
 const BASE_URL = SITE.url;
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const guides = neighborhoods.map((n) => ({
+    url: `${BASE_URL}/neighborhoods/${n.slug}`,
+    lastModified: new Date("2026-12-15"),
+    changeFrequency: "weekly" as const,
+    priority: 0.7,
+  }));
+  const updates = marketUpdates
+    .filter((p) => p.status === "published")
+    .map((p) => ({
+      url: `${BASE_URL}/market-updates/${p.slug}`,
+      lastModified: new Date(p.date),
+      changeFrequency: "yearly" as const,
+      priority: 0.6,
+    }));
   return [
+    ...guides,
+    ...updates,
+    {
+      url: `${BASE_URL}/neighborhoods`,
+      lastModified: new Date("2026-12-15"),
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    },
+    {
+      url: `${BASE_URL}/market-updates`,
+      lastModified: new Date("2026-12-15"),
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    },
     {
       url: BASE_URL,
       lastModified: new Date("2026-08-01"),

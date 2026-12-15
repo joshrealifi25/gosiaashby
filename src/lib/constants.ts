@@ -59,8 +59,22 @@ export const NAV_LINKS: readonly NavLink[] = [
       { label: "Sold", href: "/properties/sold" },
     ],
   },
-  { label: "About", href: "/about" },
-  { label: "Reviews", href: "/reviews" },
+  {
+    label: "Neighborhoods",
+    href: "/neighborhoods",
+    children: [
+      { label: "Neighborhood Guides", href: "/neighborhoods" },
+      { label: "Market Updates", href: "/market-updates" },
+    ],
+  },
+  {
+    label: "About",
+    href: "/about",
+    children: [
+      { label: `About ${AGENT.firstName}`, href: "/about" },
+      { label: "Reviews", href: "/reviews" },
+    ],
+  },
   { label: "Contact", href: "/contact" },
 ] as const;
 

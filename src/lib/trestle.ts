@@ -637,10 +637,34 @@ const median = (xs: number[]) =>
       ? Math.round((xs[xs.length / 2 - 1] + xs[xs.length / 2]) / 2)
       : xs[Math.floor(xs.length / 2)];
 
+/** An area for market stats: any mix of MLS city names and ZIP codes. */
+export interface PulseArea {
+  /** Used in logs only */
+  label: string;
+  cities?: readonly string[];
+  zips?: readonly string[];
+}
+
+/** Whole-market 30-day stats for a city (kept for existing callers). */
 export async function getMarketPulse(city: string): Promise<MarketPulse | null> {
+  return getAreaPulse({ label: city, cities: [city] });
+}
+
+/**
+ * Whole-market (all brokerages) 30-day stats for an area. LA neighborhoods
+ * like Venice or Mar Vista share City = "Los Angeles" in the MLS, so they are
+ * matched by ZIP code instead.
+ */
+export const getAreaPulse = cache(async (area: PulseArea): Promise<MarketPulse | null> => {
   if (!isTrestleConfigured) return null;
+  const clauses = [
+    ...(area.cities ?? []).map((c) => `City eq '${escapeOData(c.trim())}'`),
+    ...(area.zips ?? []).map((z) => `PostalCode eq '${escapeOData(z.trim())}'`),
+  ];
+  if (clauses.length === 0) return null;
+  const city = area.label;
   try {
-    const cityEq = `City eq '${escapeOData(city.trim())}' and PropertyType eq 'Residential'`;
+    const cityEq = `(${clauses.join(" or ")}) and PropertyType eq 'Residential'`;
     const since = new Date(Date.now() - 30 * 86_400_000).toISOString().replace(/\.\d{3}Z$/, "Z");
     const sinceDate = since.slice(0, 10);
     const closed = `${cityEq} and StandardStatus eq 'Closed' and CloseDate ge ${sinceDate}`;
@@ -682,7 +706,7 @@ export async function getMarketPulse(city: string): Promise<MarketPulse | null> 
     console.error(`[trestle] market pulse failed for ${city}:`, err);
     return null;
   }
-}
+});
 
 // ---------------------------------------------------------------------------
 // Track-record stats — derived from the MLS, never typed by hand.
