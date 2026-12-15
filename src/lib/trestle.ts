@@ -19,6 +19,8 @@ import { soldProperties as staticSold } from "@/data/sold-properties";
  * Environment variables (server only, never NEXT_PUBLIC_):
  *   TRESTLE_CLIENT_ID          API Connection client id (Trestle dashboard)
  *   TRESTLE_CLIENT_SECRET      API Connection client secret
+ *                              (Trestle__ClientId / Trestle__ClientSecret, the
+ *                              names used in Josh's other projects, also work)
  *   TRESTLE_AGENT_LICENSE      the agent's DRE license number (primary key)
  *   TRESTLE_AGENT_NAME         full name as it appears in CRMLS (fallback key)
  *   TRESTLE_AGENT_MLS_ID       optional: CRMLS member id(s), comma-separated
@@ -37,8 +39,9 @@ import { soldProperties as staticSold } from "@/data/sold-properties";
 
 const API_BASE =
   process.env.TRESTLE_API_BASE ?? "https://api-prod.corelogic.com/trestle";
-const CLIENT_ID = process.env.TRESTLE_CLIENT_ID;
-const CLIENT_SECRET = process.env.TRESTLE_CLIENT_SECRET;
+const CLIENT_ID = process.env.TRESTLE_CLIENT_ID || process.env.Trestle__ClientId;
+const CLIENT_SECRET =
+  process.env.TRESTLE_CLIENT_SECRET || process.env.Trestle__ClientSecret;
 
 const list = (v: string | undefined) =>
   (v ?? "")
@@ -340,6 +343,65 @@ function sidesOf(p: TrestleProperty) {
   return { listSlot, buyerSlot, representation };
 }
 
+/**
+ * Server-log summary of who matched, so the MLS ids and offices her deals
+ * carry can be read from the build / function logs (they are public MLS
+ * data, not secrets). Used to confirm her CRMLS member id and office id.
+ */
+function logMatchSummary(label: string, rows: TrestleProperty[]) {
+  const ids = new Map<string, number>();
+  const offices = new Map<string, number>();
+  let byName = 0;
+  for (const p of rows) {
+    for (const prefix of [...LIST_SIDE, ...BUYER_SIDE]) {
+      if (!isAgentIn(p, prefix)) continue;
+      const id = (p[`${prefix}MlsId`] as string | undefined) ?? "(none)";
+      ids.set(id, (ids.get(id) ?? 0) + 1);
+      const office = officeOf(p, prefix) ?? "(none)";
+      offices.set(office, (offices.get(office) ?? 0) + 1);
+      if (!licenseDigits(p[`${prefix}StateLicense`] as string | undefined)) byName++;
+    }
+  }
+  const fmt = (m: Map<string, number>) =>
+    [...m].map(([k, n]) => `${k}×${n}`).join(", ") || "none";
+  console.log(
+    `[trestle] ${label}: ${rows.length} rows; her MLS ids: ${fmt(ids)}; offices: ${fmt(offices)}; name-only matches: ${byName}`,
+  );
+}
+
+let idxFieldProbed = false;
+
+/**
+ * Until TRESTLE_IDX_CONTACT_FIELD is set, look up candidate names for the
+ * CRMLS IDXContactInfo local field in the Property metadata and log them,
+ * once per server process.
+ */
+async function probeIdxContactField() {
+  if (IDX_CONTACT_FIELD || idxFieldProbed) return;
+  idxFieldProbed = true;
+  try {
+    const token = await getToken();
+    const res = await fetch(`${API_BASE}/odata/$metadata`, {
+      headers: { Authorization: `Bearer ${token}` },
+      cache: "no-store",
+    });
+    if (!res.ok) {
+      console.log(`[trestle] metadata probe: HTTP ${res.status}`);
+      return;
+    }
+    const xml = await res.text();
+    const start = xml.indexOf('<EntityType Name="Property"');
+    const end = xml.indexOf("</EntityType>", start);
+    const body = start >= 0 ? xml.slice(start, end) : xml;
+    const names = [...body.matchAll(/<Property Name="([^"]+)"/g)]
+      .map((m) => m[1])
+      .filter((n) => /idx|contact/i.test(n));
+    console.log(`[trestle] metadata probe: IDX/contact fields: ${names.join(", ") || "none"}`);
+  } catch (err) {
+    console.log("[trestle] metadata probe failed:", err);
+  }
+}
+
 // ---------------------------------------------------------------------------
 // RESO → site model mapping
 // ---------------------------------------------------------------------------
@@ -506,8 +568,11 @@ export const getActiveListings = cache(async (): Promise<Listing[]> => {
       },
       ACTIVE_REVALIDATE,
     );
+    await probeIdxContactField();
     // Drop name matches that belong to a different licensee.
-    return rows.filter((p) => sidesOf(p).listSlot).map(mapListing);
+    const mine = rows.filter((p) => sidesOf(p).listSlot);
+    logMatchSummary("active", mine);
+    return mine.map(mapListing);
   } catch (err) {
     // Once live, never show sample homes as hers: an outage shows the empty
     // state instead.
@@ -544,13 +609,13 @@ export const getSoldProperties = cache(async (): Promise<SoldProperty[]> => {
       if (batch.length < SOLD_PAGE_SIZE) break;
     }
     const seen = new Set<string>();
-    return rows
-      .filter((p) => {
-        if (seen.has(p.ListingKey)) return false;
-        seen.add(p.ListingKey);
-        return Boolean(sidesOf(p).representation);
-      })
-      .map(mapSold);
+    const mine = rows.filter((p) => {
+      if (seen.has(p.ListingKey)) return false;
+      seen.add(p.ListingKey);
+      return Boolean(sidesOf(p).representation);
+    });
+    logMatchSummary("sold", mine);
+    return mine.map(mapSold);
   } catch (err) {
     console.error("[trestle] sold properties failed:", err);
     return [];
