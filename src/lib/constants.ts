@@ -40,6 +40,7 @@ export const NAV_LINKS: readonly NavLink[] = [
     href: "/buy",
     children: [
       { label: "Buyer's Guide", href: "/buy" },
+      { label: "Relocation Guide", href: "/relocation" },
       { label: "Mortgage Calculator", href: "/mortgage-calculator" },
     ],
   },

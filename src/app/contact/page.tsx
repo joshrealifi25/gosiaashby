@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ContactPageContent } from "./ContactPageContent";
+import { BookingSection } from "@/components/shared/BookingSection";
 import { AGENT } from "@/config/agent";
 
 export const metadata: Metadata = {
@@ -20,6 +21,7 @@ export default async function ContactPage({
       <SiteHeader />
       <main id="main-content">
         <ContactPageContent defaultInterest={interest ?? ""} />
+        <BookingSection />
       </main>
       <SiteFooter />
     </>

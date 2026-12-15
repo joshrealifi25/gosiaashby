@@ -294,19 +294,12 @@ export function ContactPageContent({
                   </a>
                 </div>
 
-                {SITE.calendly && (
                 <div>
                   <h3 className="rf-eyebrow mb-4">Schedule a Call</h3>
-                  <a
-                    href={SITE.calendly}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rf-btn-ghost text-xs"
-                  >
-                    Book on Calendly
+                  <a href="#book" className="rf-btn-ghost text-xs">
+                    Book a consultation
                   </a>
                 </div>
-                )}
 
                 <div className="border-t border-rf-border pt-6">
                   <p className="text-xs text-rf-muted/70">

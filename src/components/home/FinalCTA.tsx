@@ -3,7 +3,6 @@
 import { useRef } from "react";
 import Link from "next/link";
 import { motion, useInView } from "framer-motion";
-import { SITE } from "@/lib/constants";
 import { AGENT } from "@/config/agent";
 import { LineReveal } from "@/components/motion/LineReveal";
 
@@ -54,23 +53,19 @@ export function FinalCTA() {
           </Link>
         </motion.div>
 
-        {SITE.calendly && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={inView ? { opacity: 1 } : { opacity: 0 }}
           transition={{ duration: 0.6, delay: 0.7, ease }}
           className="mt-8"
         >
-          <a
-            href={SITE.calendly}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/contact#book"
             className="rf-body-sm text-rf-text-dark/70 underline underline-offset-4 decoration-rf-text-dark/30 hover:text-rf-text-dark hover:decoration-rf-text-dark transition-colors duration-300"
           >
             Schedule a consultation
-          </a>
+          </Link>
         </motion.div>
-        )}
       </div>
     </section>
   );

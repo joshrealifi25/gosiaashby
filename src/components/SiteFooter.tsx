@@ -6,6 +6,7 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { SITE, NAV_LINKS_FLAT } from "@/lib/constants";
 import { AGENT } from "@/config/agent";
+import { NewsletterSignup } from "@/components/shared/NewsletterSignup";
 
 const ease = [0.83, 0, 0.17, 1] as const;
 
@@ -48,6 +49,11 @@ export function SiteFooter() {
   return (
     <footer ref={ref} className="bg-rf-black text-white">
       <div className="px-6 md:px-12 lg:px-20 xl:px-32 py-12 md:py-16">
+        {/* Newsletter signup */}
+        <div className="pb-10 mb-10 border-b border-white/15">
+          <NewsletterSignup />
+        </div>
+
         {/* Top row: Logo left, social icons right */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}

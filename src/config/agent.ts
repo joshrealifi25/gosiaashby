@@ -127,7 +127,13 @@ export const AGENT = {
   // ── Site ─────────────────────────────────────────────────────────────────
   /** TODO(confirm): gosiaashby.com is held by Craig Ashby; gosiaashby.net is on her GoDaddy. */
   domain: "https://www.gosiaashby.com",
-  /** Scheduling link. Empty hides it. TODO(confirm): she asked us to set one up. */
+  /**
+   * Calendly scheduling link, e.g. "https://calendly.com/gosia-ashby/consultation".
+   * When set, the contact page embeds the booking calendar and "Book a call"
+   * links appear site-wide. When empty, the booking spot shows a placeholder
+   * that points visitors to call or text instead.
+   * TODO(confirm): she asked us to set one up. Paste the link here once it exists.
+   */
   calendly: "",
   /**
    * Social profiles. Leave a value empty ("") to hide its icon everywhere.
