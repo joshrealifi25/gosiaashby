@@ -24,7 +24,7 @@ export function PropertyCard({ property }: { property: Property }) {
           {isSold && (
             <div className="absolute top-4 left-4">
               <span className="inline-block px-3 py-1 text-xs tracking-widest uppercase bg-rf-accent text-rf-page font-medium">
-                Sold
+                {property.priceFormatted.endsWith("/month") ? "Leased" : "Sold"}
               </span>
               {property.status === "sold" && "soldAtPriorBrokerage" in property && property.soldAtPriorBrokerage === true && (
                 <span className="block mt-2 px-3 py-1 text-[10px] tracking-widest uppercase bg-black/60 text-white">

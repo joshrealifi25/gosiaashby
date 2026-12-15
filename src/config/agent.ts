@@ -20,12 +20,12 @@ export const AGENT = {
   dre: "01854200",
   /**
    * CRMLS member id(s) — the most reliable key for her listings and sales.
-   * Can also be set via TRESTLE_AGENT_MLS_ID.
-   * TODO(confirm): the intake gave "x91642 themls", which is her id on
-   * TheMLS (a different Los Angeles MLS), not a CRMLS id. Matching uses her
-   * DRE until her CRMLS member id is confirmed.
+   * Can also be set via TRESTLE_AGENT_MLS_ID. "CLW-X91642" is her TheMLS id
+   * (x91642) as CRMLS carries it, confirmed on 64+ of her closings in the
+   * live feed (2026-12-15). Her DRE still matches her older deals filed
+   * under other association ids.
    */
-  mlsMemberIds: [] as string[],
+  mlsMemberIds: ["CLW-X91642"] as string[],
   phone: "310.849.2973",
   phoneHref: "tel:+13108492973",
   email: "gosia@kw.com",

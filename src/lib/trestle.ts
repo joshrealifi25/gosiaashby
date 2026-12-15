@@ -56,7 +56,10 @@ const AGENT = {
   mlsIds: list(process.env.TRESTLE_AGENT_MLS_ID ?? SITE_AGENT.mlsMemberIds.join(",")),
 };
 const OFFICE_IDS = list(process.env.TRESTLE_OFFICE_MLS_ID);
-const IDX_CONTACT_FIELD = process.env.TRESTLE_IDX_CONTACT_FIELD?.trim() || "";
+// Trestle exposes CRMLS's IDX contact info as the RESO field AttributionContact
+// (confirmed in the Property metadata on 2026-12-15; no IDXContactInfo field).
+const IDX_CONTACT_FIELD =
+  process.env.TRESTLE_IDX_CONTACT_FIELD?.trim() || "AttributionContact";
 
 const ACTIVE_REVALIDATE = 900; // 15 min
 const SOLD_REVALIDATE = 3600; // 1 hour
@@ -321,7 +324,9 @@ function officeOf(p: TrestleProperty, prefix: SidePrefix): string | undefined {
 /** Which of the given slots hold our agent. A license mismatch beats a name match. */
 function isAgentIn(p: TrestleProperty, prefix: SidePrefix): boolean {
   const mlsId = p[`${prefix}MlsId`] as string | undefined;
-  if (mlsId && AGENT.mlsIds.includes(mlsId)) return true;
+  // Case-insensitive: the feed carries both "CLW-X91642" and "CLW-x91642".
+  if (mlsId && AGENT.mlsIds.some((id) => id.toLowerCase() === mlsId.toLowerCase()))
+    return true;
   const lic = licenseDigits(p[`${prefix}StateLicense`] as string | undefined);
   const dre = licenseDigits(AGENT.license);
   if (lic && dre) return lic === dre;
@@ -348,7 +353,12 @@ function sidesOf(p: TrestleProperty) {
  * carry can be read from the build / function logs (they are public MLS
  * data, not secrets). Used to confirm her CRMLS member id and office id.
  */
+const loggedSummaries = new Set<string>();
+
 function logMatchSummary(label: string, rows: TrestleProperty[]) {
+  // Once per server process: prerendering calls this for every page.
+  if (loggedSummaries.has(label)) return;
+  loggedSummaries.add(label);
   const ids = new Map<string, number>();
   const offices = new Map<string, number>();
   let byName = 0;
