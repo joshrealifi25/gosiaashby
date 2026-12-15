@@ -36,11 +36,31 @@ export function SiteHeader() {
     <>
       {/* ────────────────────── HEADER BAR ────────────────────── */}
       <header
-        className={`fixed top-0 left-0 right-0 z-50 rf-header-bg ${
-          scrolled ? "bg-black/90 backdrop-blur-sm" : "bg-transparent"
+        className={`fixed top-0 left-0 right-0 z-50 rf-header-bg bg-rf-page/95 backdrop-blur-sm text-rf-heading border-b ${
+          scrolled ? "border-rf-border" : "border-transparent"
         }`}
       >
-        <div className="flex items-center justify-between px-6 md:px-12 lg:px-20 py-5">
+        {/* Utility bar: phone and email on every page (Gosia's request) */}
+        <div className="bg-rf-black text-white/80">
+          <div className="flex items-center justify-between gap-4 px-6 md:px-12 lg:px-20 py-2 text-[11px] tracking-[0.12em] uppercase">
+            <div className="flex items-center gap-5">
+              <a href={SITE.phoneHref} className="hover:text-white transition-colors">
+                {SITE.phoneFormatted}
+              </a>
+              <a
+                href={`mailto:${SITE.email}`}
+                className="hidden sm:inline hover:text-white transition-colors normal-case tracking-[0.04em]"
+              >
+                {SITE.email}
+              </a>
+            </div>
+            <p className="hidden md:block text-white/55">
+              {AGENT.brokerage.name} &middot; {SITE.dre.agentDisplay}
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between px-6 md:px-12 lg:px-20 py-4">
           {/* ── Logo / wordmark ── */}
           <Link href="/" className="relative z-10 flex-shrink-0">
             {SITE.logo ? (
@@ -54,11 +74,11 @@ export function SiteHeader() {
               />
             ) : (
               <span className="flex flex-col">
-                <span className="font-serif text-xl md:text-2xl uppercase tracking-[0.22em] text-white leading-none">
+                <span className="font-serif text-2xl md:text-[1.75rem] tracking-[0.04em] text-rf-heading leading-none">
                   {SITE.name}
                 </span>
-                <span className="rf-eyebrow text-[9px] text-white/50 mt-1.5">
-                  {AGENT.title} &middot; {SITE.dre.agentDisplay}
+                <span className="rf-eyebrow text-[9px] text-rf-accent mt-1.5">
+                  {AGENT.tagline}
                 </span>
               </span>
             )}
@@ -71,7 +91,7 @@ export function SiteHeader() {
                 <div key={link.href} className="relative group">
                   <Link
                     href={link.href}
-                    className="rf-eyebrow rf-nav-link text-white/80 group-hover:text-rf-accent group-focus-within:text-rf-accent inline-flex items-center gap-1.5"
+                    className="rf-eyebrow rf-nav-link text-rf-heading group-hover:text-rf-accent group-focus-within:text-rf-accent inline-flex items-center gap-1.5"
                     aria-haspopup="true"
                   >
                     {link.label}
@@ -84,12 +104,12 @@ export function SiteHeader() {
                   </Link>
                   {/* Dropdown — hover/focus bridge via padding-top */}
                   <div className="absolute left-1/2 -translate-x-1/2 top-full pt-4 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 transition-all duration-300">
-                    <div className="bg-black/95 backdrop-blur-sm border border-white/10 py-2 min-w-[200px]">
+                    <div className="bg-rf-page border border-rf-border shadow-sm py-2 min-w-[200px]">
                       {link.children.map((child) => (
                         <Link
                           key={child.href}
                           href={child.href}
-                          className="block px-5 py-3 rf-eyebrow text-white/70 hover:text-rf-accent hover:bg-white/5 whitespace-nowrap"
+                          className="block px-5 py-3 rf-eyebrow text-rf-heading hover:text-rf-accent hover:bg-rf-surface whitespace-nowrap"
                         >
                           {child.label}
                         </Link>
@@ -101,7 +121,7 @@ export function SiteHeader() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="rf-eyebrow rf-nav-link text-white/80 hover:text-rf-accent"
+                  className="rf-eyebrow rf-nav-link text-rf-heading hover:text-rf-accent"
                 >
                   {link.label}
                 </Link>
@@ -113,10 +133,9 @@ export function SiteHeader() {
           <div className="hidden lg:block">
             <Link
               href="/contact"
-              className="rf-btn-primary rf-nav-cta text-white/80 hover:text-rf-accent"
+              className="rf-btn-solid rf-nav-cta"
             >
-              Get Your Valuation
-              <span aria-hidden="true" className="inline-block ml-1">&#8594;</span>
+              Contact {AGENT.firstName}
             </Link>
           </div>
 
@@ -155,7 +174,7 @@ export function SiteHeader() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.5, ease: FAME_EASE }}
-            className="fixed inset-0 z-40 bg-black flex flex-col justify-center lg:hidden"
+            className="fixed inset-0 z-40 bg-rf-page text-rf-heading flex flex-col justify-center lg:hidden overflow-y-auto pt-28 pb-10"
           >
             <nav className="flex flex-col gap-0 px-8">
               {NAV_LINKS_FLAT.map((link, i) => (
@@ -169,17 +188,17 @@ export function SiteHeader() {
                     delay: 0.1 + i * STAGGER_DELAY,
                     ease: FAME_EASE,
                   }}
-                  className="border-b border-white/10"
+                  className="border-b border-rf-border"
                 >
                   <Link
                     href={link.href}
                     onClick={closeMobile}
-                    className="flex items-center gap-4 py-5 group"
+                    className="flex items-center gap-4 py-3.5 group"
                   >
-                    <span className="rf-mobile-index text-white/30 font-mono text-xs tabular-nums">
+                    <span className="rf-mobile-index text-rf-muted font-mono text-xs tabular-nums">
                       [{String(i + 1).padStart(2, "0")}]
                     </span>
-                    <span className="rf-mobile-label text-white text-[clamp(1.5rem,5vw,2.5rem)] font-bold uppercase group-hover:text-rf-accent">
+                    <span className="rf-mobile-label font-serif text-rf-heading text-[clamp(1.5rem,5vw,2.25rem)] group-hover:text-rf-accent">
                       {link.label}
                     </span>
                   </Link>
@@ -201,9 +220,9 @@ export function SiteHeader() {
                 <Link
                   href="/contact"
                   onClick={closeMobile}
-                  className="rf-btn-primary text-rf-accent text-lg"
+                  className="rf-btn-solid"
                 >
-                  Get Your Valuation
+                  Contact {AGENT.firstName}
                   <span aria-hidden="true" className="inline-block ml-1">&#8594;</span>
                 </Link>
               </motion.div>
@@ -211,7 +230,7 @@ export function SiteHeader() {
               {/* Contact info */}
               <motion.div
                 initial={{ opacity: 0 }}
-                animate={{ opacity: 0.5 }}
+                animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{
                   duration: 0.6,
@@ -222,13 +241,13 @@ export function SiteHeader() {
               >
                 <a
                   href={SITE.phoneHref}
-                  className="rf-body-sm rf-mobile-contact text-white/50 hover:text-white"
+                  className="rf-body-sm rf-mobile-contact text-rf-text hover:text-rf-accent"
                 >
                   {SITE.phoneFormatted}
                 </a>
                 <a
                   href={`mailto:${SITE.email}`}
-                  className="rf-body-sm rf-mobile-contact text-white/50 hover:text-white"
+                  className="rf-body-sm rf-mobile-contact text-rf-text hover:text-rf-accent"
                 >
                   {SITE.email}
                 </a>

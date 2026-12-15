@@ -5,16 +5,21 @@ import { ContactPageContent } from "./ContactPageContent";
 import { AGENT } from "@/config/agent";
 
 export const metadata: Metadata = {
-  title: "Contact Us",
+  title: `Contact ${AGENT.name}`,
   description: `Get in touch with ${AGENT.name}. Whether you're buying, selling, or exploring your options, ${AGENT.firstName} is here to help you make your next move.`,
 };
 
-export default function ContactPage() {
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ interest?: string }>;
+}) {
+  const { interest } = await searchParams;
   return (
     <>
       <SiteHeader />
       <main id="main-content">
-        <ContactPageContent />
+        <ContactPageContent defaultInterest={interest ?? ""} />
       </main>
       <SiteFooter />
     </>

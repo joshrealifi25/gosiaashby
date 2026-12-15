@@ -12,7 +12,15 @@ import { AGENT } from "@/config/agent";
 
 type FormStatus = "idle" | "submitting" | "success" | "error";
 
-export function ContactPageContent() {
+const INTERESTS = ["buying", "selling", "both", "valuation", "other"];
+
+export function ContactPageContent({
+  defaultInterest = "",
+}: {
+  /** Preselects the "I'm interested in" field, e.g. from ?interest=valuation */
+  defaultInterest?: string;
+}) {
+  const initialInterest = INTERESTS.includes(defaultInterest) ? defaultInterest : "";
   const [status, setStatus] = useState<FormStatus>("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -64,7 +72,7 @@ export function ContactPageContent() {
       <section className="relative min-h-[60vh] md:min-h-[70vh] flex items-end overflow-hidden">
         <Image
           src="/images/hero/hero-main.jpg"
-          alt="Luxury California residence"
+          alt="Westside Los Angeles home"
           fill
           className="object-cover"
           sizes="100vw"
@@ -82,8 +90,8 @@ export function ContactPageContent() {
             <Reveal delay={0.2}>
               <p className="rf-body text-white/70 max-w-2xl">
                 Whether you&apos;re ready to buy, sell, or simply weighing your
-                options, {AGENT.firstName} is here to help &mdash; clear guidance, no
-                pressure.
+                options, {AGENT.firstName} responds personally &mdash; thoughtful
+                guidance, no pressure.
               </p>
             </Reveal>
           </div>
@@ -103,7 +111,7 @@ export function ContactPageContent() {
                   </div>
                   <h3 className="rf-h3">Message sent.</h3>
                   <p className="rf-body max-w-md">
-                    Thank you for reaching out. {AGENT.firstName} will be in touch within
+                    Thank you for reaching out. {AGENT.name} will be in touch within
                     one business day.
                   </p>
                 </div>
@@ -119,9 +127,9 @@ export function ContactPageContent() {
                       name="firstName"
                       type="text"
                       required
-                      className={`w-full bg-transparent border-b py-3 text-rf-text focus:border-rf-accent outline-none transition-colors ${errors.firstName ? "border-red-500" : "border-rf-border"}`}
+                      className={`w-full bg-transparent border-b py-3 text-rf-text focus:border-rf-accent outline-none transition-colors ${errors.firstName ? "border-rf-accent" : "border-rf-border"}`}
                     />
-                    {errors.firstName && <p className="text-red-500 text-xs mt-1">{errors.firstName}</p>}
+                    {errors.firstName && <p className="text-rf-accent text-xs mt-1">{errors.firstName}</p>}
                   </div>
                   <div>
                     <label htmlFor="contact-last" className="block text-xs tracking-wider uppercase text-rf-muted mb-2">
@@ -132,9 +140,9 @@ export function ContactPageContent() {
                       name="lastName"
                       type="text"
                       required
-                      className={`w-full bg-transparent border-b py-3 text-rf-text focus:border-rf-accent outline-none transition-colors ${errors.lastName ? "border-red-500" : "border-rf-border"}`}
+                      className={`w-full bg-transparent border-b py-3 text-rf-text focus:border-rf-accent outline-none transition-colors ${errors.lastName ? "border-rf-accent" : "border-rf-border"}`}
                     />
-                    {errors.lastName && <p className="text-red-500 text-xs mt-1">{errors.lastName}</p>}
+                    {errors.lastName && <p className="text-rf-accent text-xs mt-1">{errors.lastName}</p>}
                   </div>
                 </div>
                 <div>
@@ -146,10 +154,10 @@ export function ContactPageContent() {
                     name="email"
                     type="email"
                     required
-                    className={`w-full bg-transparent border-b py-3 text-rf-text focus:border-rf-accent outline-none transition-colors ${errors.email ? "border-red-500" : "border-rf-border"}`}
+                    className={`w-full bg-transparent border-b py-3 text-rf-text focus:border-rf-accent outline-none transition-colors ${errors.email ? "border-rf-accent" : "border-rf-border"}`}
                     placeholder="you@example.com"
                   />
-                  {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
+                  {errors.email && <p className="text-rf-accent text-xs mt-1">{errors.email}</p>}
                 </div>
                 <div>
                   <label htmlFor="contact-phone" className="block text-xs tracking-wider uppercase text-rf-muted mb-2">
@@ -170,24 +178,25 @@ export function ContactPageContent() {
                   <select
                     id="contact-interest"
                     name="interest"
+                    defaultValue={initialInterest}
                     className="w-full bg-transparent border-b border-rf-border py-3 text-rf-text focus:border-rf-accent outline-none transition-colors appearance-none"
                   >
-                    <option value="" className="bg-black">
+                    <option value="">
                       Select one
                     </option>
-                    <option value="buying" className="bg-black">
+                    <option value="buying">
                       Buying a home
                     </option>
-                    <option value="selling" className="bg-black">
+                    <option value="selling">
                       Selling a home
                     </option>
-                    <option value="both" className="bg-black">
+                    <option value="both">
                       Buying and selling
                     </option>
-                    <option value="valuation" className="bg-black">
+                    <option value="valuation">
                       A free home valuation
                     </option>
-                    <option value="other" className="bg-black">
+                    <option value="other">
                       Something else
                     </option>
                   </select>
@@ -213,7 +222,7 @@ export function ContactPageContent() {
                   />
                   <label
                     htmlFor="contact-privacy"
-                    className={`text-xs ${errors.privacy ? "text-red-500" : "text-rf-muted"}`}
+                    className={`text-xs ${errors.privacy ? "text-rf-accent" : "text-rf-muted"}`}
                   >
                     I agree to the{" "}
                     <Link
@@ -235,17 +244,17 @@ export function ContactPageContent() {
                   className="hidden"
                 />
                 {status === "error" && (
-                  <p className="text-sm text-red-500">
+                  <p className="text-sm text-rf-accent">
                     Something went wrong sending your message. Please try
-                    again, or call us at {SITE.phoneFormatted}.
+                    again, or call {AGENT.firstName} at {SITE.phoneFormatted}.
                   </p>
                 )}
                 <button
                   type="submit"
                   disabled={status === "submitting"}
-                  className="rf-btn-primary disabled:opacity-50"
+                  className="rf-btn-solid disabled:opacity-50"
                 >
-                  {status === "submitting" ? "Sending..." : "Send Message"}
+                  {status === "submitting" ? "Sending..." : `Send to ${AGENT.name}`}
                 </button>
               </form>
               )}
@@ -257,6 +266,7 @@ export function ContactPageContent() {
               <div className="space-y-10">
                 <div>
                   <h3 className="rf-eyebrow mb-4">Office</h3>
+                  <p className="rf-body-sm">{AGENT.brokerage.name}</p>
                   <p className="rf-body-sm">{SITE.address.street}</p>
                   <p className="rf-body-sm">
                     {SITE.address.city}, {SITE.address.state}{" "}
@@ -300,7 +310,11 @@ export function ContactPageContent() {
 
                 <div className="border-t border-rf-border pt-6">
                   <p className="text-xs text-rf-muted/70">
-                    {SITE.dre.brokerageDisplay}
+                    {AGENT.name} &middot; {SITE.dre.agentDisplay}
+                    <br />
+                    {AGENT.brokerage.legalName} &middot; {SITE.dre.brokerageDisplay}
+                    <br />
+                    {AGENT.brokerage.notice}
                   </p>
                 </div>
               </div>

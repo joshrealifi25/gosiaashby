@@ -18,6 +18,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${BASE_URL}/mortgage-calculator`,
+      lastModified: new Date("2026-12-15"),
+      changeFrequency: "yearly" as const,
+      priority: 0.6,
+    },
+    {
+      url: `${BASE_URL}/reviews`,
+      lastModified: new Date("2026-12-15"),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    },
+    {
       url: `${BASE_URL}/sell`,
       lastModified: new Date("2026-08-01"),
       changeFrequency: "monthly" as const,

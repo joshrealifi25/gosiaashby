@@ -9,7 +9,7 @@ import { HorizontalReveal } from "@/components/motion/HorizontalReveal";
 import { WipeReveal } from "@/components/motion/WipeReveal";
 import { CountUp } from "@/components/motion/CountUp";
 import { CTASection } from "@/components/shared/MaterialTextureSection";
-import { AGENT } from "@/config/agent";
+import { AGENT, YEARS_EXPERIENCE } from "@/config/agent";
 import { SITE } from "@/lib/constants";
 import { getAgentStats, isSampleData } from "@/lib/trestle";
 
@@ -24,11 +24,18 @@ export const metadata: Metadata = {
   },
 };
 
-// TODO(confirm): draft bio — replace with Gosia's own story.
+// Bio assembled from Gosia's own intake answers (2026-12-13), lightly edited.
+// TODO(confirm): she marked her formal bio "to be provided"; swap in when it arrives.
 const bio = [
-  `${AGENT.name} is a Southern California Realtor® who helps buyers and sellers make confident moves. Every client gets straight answers, a clear plan, and steady guidance from the first conversation through closing.`,
-  `For sellers, that means honest pricing grounded in recent sales, thoughtful preparation, and marketing that puts the home in front of the right buyers. For buyers, it means knowing the market well enough to recognize the right home, and negotiating well enough to win it on fair terms.`,
-  `${AGENT.firstName}'s business is built on relationships and referrals. The goal is simple: a result you feel good about at closing, and an advisor you'll want to call again.`,
+  "I've always been passionate about real estate because it brings together so many things I value: investment, architecture, design, lifestyle, and community. A home is much more than a property or a financial investment. It's the place that inspires us, shapes our everyday experiences, and gives us the opportunity to live our best lives.",
+  "I'm equally fascinated by the investment side of real estate and the way thoughtful decisions create long-term value. I appreciate the architectural character of homes, the stories behind them, and the qualities that make each neighborhood special. My background in interior architecture and design, with a graduate degree from ArtCenter College of Design, shapes how I see every property.",
+  "I see my role as more than helping clients buy or sell. It's about thoughtful guidance, protecting your interests, anticipating challenges, and making sure every decision serves your long-term goals. As former Broker of Record for Keller Williams Santa Monica, Brentwood and Pacific Palisades, I oversaw the management, operations and professional development of roughly 450 agents, and that perspective informs how I represent each client.",
+  "My clients work directly with me. I believe in being accessible, responsive, proactive and personally involved from the first conversation through closing and beyond.",
+];
+
+const personal = [
+  "Originally from Warsaw, Poland, I have a natural appreciation for art, architecture, culture, and the beauty of everyday living. Outside of real estate, I enjoy traveling, spending time in my garden, practicing yoga, discovering great food, and exploring the arts.",
+  "I'm drawn to a simpler, more thoughtful way of living, with an appreciation for nature, sustainability, and finding beauty in the little things. I'm an animal lover and enjoy time with family and friends, whether exploring a new destination or discovering a hidden neighborhood gem.",
 ];
 
 
@@ -60,7 +67,9 @@ export default async function AboutPage() {
               </h1>
               <Reveal delay={0.2}>
                 <p className="rf-body text-white/70 max-w-2xl mt-8">
-                  {AGENT.title} &mdash; {SITE.dre.agentDisplay}
+                  {AGENT.title} &middot; {AGENT.subtitle}
+                  <br />
+                  {AGENT.brokerage.name} &middot; {SITE.dre.agentDisplay}
                 </p>
               </Reveal>
             </div>
@@ -97,9 +106,9 @@ export default async function AboutPage() {
             </div>
             <div className="md:col-span-7 lg:col-span-8">
               <HorizontalReveal from="right" distance={80}>
-                <p className="rf-eyebrow mb-4">The Story</p>
+                <p className="rf-eyebrow text-rf-accent mb-4">My Story</p>
                 <h2 className="rf-h2 mb-8">
-                  Clear advice. Careful work. Real results.
+                  People, places, and possibilities.
                 </h2>
                 {bio.map((paragraph) => (
                   <p key={paragraph.slice(0, 40)} className="rf-body mb-6">
@@ -113,7 +122,7 @@ export default async function AboutPage() {
 
         {/* Stats band — live MLS numbers only, hidden while showing samples */}
         {!isSampleData && (
-        <section className="bg-black text-white py-16 md:py-24">
+        <section className="bg-rf-surface-alt py-16 md:py-24">
           <div className="max-w-6xl mx-auto px-6 md:px-12 grid grid-cols-2 md:grid-cols-4 gap-10 md:gap-6">
             {stats.map((stat) => (
               <div key={stat.label} className="text-center">
@@ -121,9 +130,9 @@ export default async function AboutPage() {
                   end={stat.end}
                   prefix={stat.prefix}
                   suffix={stat.suffix}
-                  className="rf-display-sm text-white mb-2"
+                  className="rf-display-sm text-rf-heading mb-2"
                 />
-                <p className="rf-eyebrow text-white/40">{stat.label}</p>
+                <p className="rf-eyebrow text-rf-muted">{stat.label}</p>
               </div>
             ))}
           </div>
@@ -134,11 +143,11 @@ export default async function AboutPage() {
         {AGENT.credentials.length > 0 && (
         <PageSection className="bg-rf-page" width="lg">
           <Reveal>
-            <p className="rf-eyebrow mb-4">Credentials &amp; Honors</p>
+            <p className="rf-eyebrow text-rf-accent mb-4">Experience &amp; Leadership</p>
           </Reveal>
           <Reveal delay={0.1}>
             <h2 className="rf-h2 max-w-2xl mb-16">
-              A track record that travels beyond any single transaction.
+              {`${YEARS_EXPERIENCE} years on the Westside, and a broker's view of the business.`}
             </h2>
           </Reveal>
           <div className="space-y-0">
@@ -150,12 +159,12 @@ export default async function AboutPage() {
               >
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 py-6 md:py-8 border-t border-rf-border first:border-t-0">
                   <div className="md:col-span-1">
-                    <span className="text-rf-accent font-serif text-3xl font-light">
+                    <span className="text-rf-ochre font-serif text-3xl font-light">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                   </div>
                   <div className="md:col-span-11">
-                    <p className="rf-h3">{credential}</p>
+                    <p className="rf-body-serif text-rf-heading">{credential}</p>
                   </div>
                 </div>
               </HorizontalReveal>
@@ -163,6 +172,40 @@ export default async function AboutPage() {
           </div>
         </PageSection>
         )}
+
+        {/* Personal + specialties */}
+        <PageSection className="bg-rf-page" width="lg">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-16">
+            <div className="md:col-span-7">
+              <Reveal>
+                <p className="rf-eyebrow text-rf-accent mb-4">Beyond Real Estate</p>
+                <h2 className="rf-h2 mb-8">Warsaw roots, Westside home.</h2>
+              </Reveal>
+              {personal.map((paragraph) => (
+                <Reveal key={paragraph.slice(0, 40)}>
+                  <p className="rf-body mb-6">{paragraph}</p>
+                </Reveal>
+              ))}
+            </div>
+            <div className="md:col-span-5">
+              <Reveal delay={0.1}>
+                <p className="rf-eyebrow text-rf-accent mb-6">Specialties</p>
+                <ul className="border-t border-rf-border">
+                  {AGENT.specialties.map((item) => (
+                    <li
+                      key={item}
+                      className="font-serif text-xl text-rf-heading py-3 border-b border-rf-border"
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <p className="rf-eyebrow text-rf-accent mt-10 mb-4">Areas Served</p>
+                <p className="rf-body-sm">{AGENT.serviceAreas.join(" · ")}</p>
+              </Reveal>
+            </div>
+          </div>
+        </PageSection>
 
         {/* Cinematic image break */}
         <div className="relative h-[40vh] md:h-[50vh] overflow-hidden">
@@ -187,8 +230,9 @@ export default async function AboutPage() {
             </Reveal>
             <Reveal delay={0.2}>
               <p className="rf-body max-w-xl mx-auto mb-4">
-                {AGENT.name} is a licensed California real estate professional
-                with {AGENT.brokerage.legalName}.
+                {AGENT.name} is a licensed California real estate broker and
+                Broker Associate with {AGENT.brokerage.legalName}.{" "}
+                {AGENT.brokerage.notice}
               </p>
             </Reveal>
             <WipeReveal direction="up">
@@ -215,11 +259,11 @@ export default async function AboutPage() {
         <CTASection
           eyebrow="Let's Connect"
           heading={`Work with ${AGENT.firstName}.`}
-          body="Whether you are buying, selling, or weighing your options, start with a conversation — clear guidance, no pressure."
+          body="Whether you are buying, selling, or weighing your options, start with a conversation. Thoughtful guidance, no pressure."
           primaryCta="Get in Touch"
           primaryHref="/contact"
-          secondaryCta="See Recent Sales"
-          secondaryHref="/properties/sold"
+          secondaryCta="Read Reviews"
+          secondaryHref="/reviews"
         />
       </main>
       <SiteFooter />

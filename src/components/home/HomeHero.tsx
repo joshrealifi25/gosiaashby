@@ -34,7 +34,7 @@ export function HomeHero() {
       {/* Background image */}
       <Image
         src="/images/hero/hero-main.jpg"
-        alt="Southern California home"
+        alt="Westside Los Angeles home"
         fill
         className="object-cover"
         sizes="100vw"
@@ -42,39 +42,37 @@ export function HomeHero() {
       />
 
       {/* Dark overlay */}
-      <div className="absolute inset-0 bg-black/50" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/35 to-black/55" />
 
       {/* Content */}
       <div className="relative z-10 flex h-full w-full flex-col justify-center items-center text-center px-6">
         <EntranceLine delay={0.2}>
-          <p className="rf-eyebrow mb-8 text-white/70">{AGENT.heroMarkets}</p>
+          <p className="rf-eyebrow mb-8 text-white/80">{AGENT.heroMarkets}</p>
         </EntranceLine>
 
-        <h1 className="rf-display max-w-5xl mb-8">
-          <EntranceLine delay={0.35}>
-            Your next move,
-          </EntranceLine>
+        <h1 className="rf-display-mega text-white max-w-5xl mb-8">
+          <EntranceLine delay={0.35}>Thoughtfully</EntranceLine>
           <EntranceLine delay={0.5}>
-            handled with
-          </EntranceLine>
-          <EntranceLine delay={0.65}>
-            care
+            <span className="italic">Represented.</span>
           </EntranceLine>
         </h1>
 
         <EntranceLine delay={0.85}>
-          <p className="rf-body-sm max-w-xl mb-10 text-white/60">
-            {AGENT.name} &mdash; {AGENT.title}. {AGENT.tagline}
+          <p className="rf-eyebrow tracking-[0.24em] mb-4 text-white/90">
+            {AGENT.taglineSupport}
+          </p>
+          <p className="rf-body-sm max-w-xl mb-10 text-white/75">
+            {AGENT.name} &middot; {AGENT.title} &middot; {AGENT.brokerage.name}
           </p>
         </EntranceLine>
 
         <EntranceLine delay={1.0}>
           <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6">
-            <Link href="/contact" className="rf-btn-ghost text-white border-white">
-              Get a Free Home Valuation
+            <Link href="/contact?interest=valuation" className="rf-btn-ghost text-white border-white">
+              What&apos;s My Home Worth?
             </Link>
-            <Link href="/properties/sold" className="rf-btn-primary text-white">
-              View Recent Sales
+            <Link href="/listings" className="rf-btn-primary text-white">
+              View Listings
               <svg
                 className="h-4 w-4"
                 fill="none"
@@ -107,7 +105,7 @@ export function HomeHero() {
         <motion.div
           animate={{ y: [0, 8, 0] }}
           transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-          className="w-px h-12 bg-gradient-to-b from-rf-accent to-transparent"
+          className="w-px h-12 bg-gradient-to-b from-white to-transparent"
         />
       </motion.div>
     </section>

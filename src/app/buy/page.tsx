@@ -14,7 +14,7 @@ import { AGENT } from "@/config/agent";
 import { SITE } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: `Buy a Home in ${AGENT.heroMarkets} | ${AGENT.name}`,
+  title: `Buy a Home in ${AGENT.region} | ${AGENT.name}`,
   description: `Buy your next home with ${AGENT.name}. Clear advice, local market knowledge, and steady negotiation from search to keys.`,
   openGraph: {
     title: `Buy a Home | ${AGENT.name}`,
@@ -40,59 +40,64 @@ const buyerFaqs = [
     question: `What areas does ${AGENT.firstName} serve?`,
     answer: `${AGENT.firstName} works with buyers across ${AGENT.serviceAreas.join(", ")}. Not sure if your area is covered? Just ask.`,
   },
+  {
+    question: "How much home can I afford?",
+    answer:
+      `Start with the mortgage calculator on this site for an estimate of monthly payments, then talk with a lender for pre-approval. ${AGENT.firstName} is happy to introduce trusted local lenders.`,
+  },
 ];
 
 const buyerBenefits = [
   {
     number: "01",
-    title: "Know the Real Value",
+    title: "Market Insight",
     description:
-      "Recent comparable sales give you confidence before you write a single offer. No guessing, no overpaying.",
+      "Local market dynamics, pricing trends and recent comparable sales, so you know what a home is really worth before you write an offer.",
   },
   {
     number: "02",
-    title: "Skilled Negotiation",
+    title: "Offer Strategy",
     description:
-      "We represent your interests with precision. From initial offer to final walkthrough, every term is negotiated to protect you.",
+      `Competitive markets reward preparation. ${AGENT.firstName} structures offers that stand out to sellers while protecting your interests.`,
   },
   {
     number: "03",
-    title: "Complete Guidance",
+    title: "An Eye for Design",
     description:
-      "Inspections, appraisals, contingencies, closing logistics. We manage the complexity so you can focus on finding home.",
+      "A background in interior architecture means honest perspective on layout, light, construction and potential, not just square footage.",
   },
   {
     number: "04",
-    title: "Local Market Expertise",
+    title: "Personal Representation",
     description:
-      "Knowledge of local neighborhoods, schools, and market trends means you get insight only a local expert can provide.",
+      `You work directly with ${AGENT.firstName} through inspections, appraisal and escrow. Accessible, responsive and personally involved.`,
   },
 ];
 
 const processSteps = [
   {
     step: "01",
-    title: "Discovery Call",
+    title: "Consultation & Financing",
     description:
-      "We learn your priorities, timeline, and budget. You get a clear picture of what the market looks like for you.",
+      "We talk through your goals, timeline and budget, and line up pre-approval so you can move quickly when the right home appears.",
   },
   {
     step: "02",
-    title: "Smart Search",
+    title: "Search & Neighborhoods",
     description:
-      "Listings matched to your criteria, informed by live market data.",
+      "Homes matched to how you want to live, with candid insight into each Westside neighborhood, its architecture and its lifestyle.",
   },
   {
     step: "03",
-    title: "Offer Strategy",
+    title: "Offer & Negotiation",
     description:
-      "We craft competitive offers grounded in data. You know what a property is worth before you commit.",
+      "A strategy grounded in comparable sales and the seller's situation, then careful negotiation on price and terms.",
   },
   {
     step: "04",
-    title: "Close with Confidence",
+    title: "Inspections, Escrow & Keys",
     description:
-      "From escrow to keys, we coordinate every detail. You move in knowing every step was handled with care.",
+      "Inspections, contingencies, appraisal and closing logistics, coordinated so nothing catches you off guard.",
   },
 ];
 

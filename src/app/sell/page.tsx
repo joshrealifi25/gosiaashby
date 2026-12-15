@@ -14,7 +14,7 @@ import { SITE } from "@/lib/constants";
 import { AGENT } from "@/config/agent";
 
 export const metadata: Metadata = {
-  title: `Sell Your Home in ${AGENT.heroMarkets} | ${AGENT.name}`,
+  title: `Sell Your Home in ${AGENT.region} | ${AGENT.name}`,
   description: `Sell your home with confidence. ${AGENT.name} delivers data-backed pricing, thoughtful marketing, and steady negotiation.`,
   openGraph: {
     title: `Sell Your Home | ${AGENT.name}`,

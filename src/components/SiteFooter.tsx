@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { SITE, NAV_LINKS_FLAT } from "@/lib/constants";
+import { AGENT } from "@/config/agent";
 
 const ease = [0.83, 0, 0.17, 1] as const;
 
@@ -45,14 +46,14 @@ export function SiteFooter() {
   const inView = useInView(ref, { once: true, margin: "-40px" });
 
   return (
-    <footer ref={ref} className="bg-rf-page text-white">
+    <footer ref={ref} className="bg-rf-black text-white">
       <div className="px-6 md:px-12 lg:px-20 xl:px-32 py-12 md:py-16">
         {/* Top row: Logo left, social icons right */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.7, ease }}
-          className="flex items-center justify-between"
+          className="flex flex-col md:flex-row md:items-end justify-between gap-8"
         >
           <Link href="/">
             {SITE.logo ? (
@@ -64,12 +65,26 @@ export function SiteFooter() {
                 className="h-7 w-auto"
               />
             ) : (
-              <span className="font-serif text-xl uppercase tracking-[0.22em] text-white leading-none">
-                {SITE.name}
+              <span className="flex flex-col">
+                <span className="font-serif text-3xl tracking-[0.04em] text-white leading-none">
+                  {SITE.name}
+                </span>
+                <span className="rf-eyebrow text-[10px] text-rf-ochre mt-2">
+                  {AGENT.tagline}
+                </span>
               </span>
             )}
           </Link>
 
+          <div className="flex flex-col md:items-end gap-4">
+            <div className="rf-body-sm text-white/70 md:text-right">
+              <a href={SITE.phoneHref} className="hover:text-white">{SITE.phoneFormatted}</a>
+              <span className="mx-2 text-white/30">/</span>
+              <a href={`mailto:${SITE.email}`} className="hover:text-white">{SITE.email}</a>
+              <p className="text-white/50">
+                {AGENT.brokerage.name} &middot; {SITE.address.full}
+              </p>
+            </div>
           <div className="flex items-center gap-5">
             {socialPlatforms
               .filter((platform) => SITE.social[platform])
@@ -79,12 +94,13 @@ export function SiteFooter() {
                   href={SITE.social[platform]}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-rf-muted hover:text-rf-accent transition-colors duration-300"
+                  className="text-white/60 hover:text-rf-ochre transition-colors duration-300"
                   aria-label={`${SITE.name} on ${platform}`}
                 >
                   {socialIcons[platform]}
                 </a>
               ))}
+          </div>
           </div>
         </motion.div>
 
@@ -93,7 +109,7 @@ export function SiteFooter() {
           initial={{ scaleX: 0 }}
           animate={inView ? { scaleX: 1 } : { scaleX: 0 }}
           transition={{ duration: 0.8, delay: 0.2, ease }}
-          className="rf-divider my-8 origin-left"
+          className="h-px w-full bg-white/15 my-8 origin-left"
         />
 
         {/* Middle: Nav links in a single row */}
@@ -107,7 +123,7 @@ export function SiteFooter() {
             <Link
               key={link.href}
               href={link.href}
-              className="rf-eyebrow text-rf-muted hover:text-rf-accent transition-colors duration-300"
+              className="rf-eyebrow text-white/70 hover:text-rf-ochre transition-colors duration-300"
             >
               {link.label}
             </Link>
@@ -119,7 +135,7 @@ export function SiteFooter() {
           initial={{ scaleX: 0 }}
           animate={inView ? { scaleX: 1 } : { scaleX: 0 }}
           transition={{ duration: 0.8, delay: 0.4, ease }}
-          className="rf-divider my-8 origin-right"
+          className="h-px w-full bg-white/15 my-8 origin-right"
         />
 
         {/* Bottom: DRE disclaimer, legal links, copyright */}
@@ -129,7 +145,7 @@ export function SiteFooter() {
           transition={{ duration: 0.6, delay: 0.5, ease }}
           className="flex flex-col md:flex-row md:items-end justify-between gap-6"
         >
-          <p className="text-[13px] text-rf-muted/50 leading-relaxed max-w-2xl">
+          <p className="text-[12px] text-white/50 leading-relaxed max-w-2xl">
             {SITE.dre.disclaimer} Equal Housing Opportunity. All material
             presented herein is intended for information purposes only. While
             this information is believed to be correct, it is represented subject
@@ -139,17 +155,17 @@ export function SiteFooter() {
           <div className="flex items-center gap-6 flex-shrink-0">
             <Link
               href="/privacy"
-              className="text-[13px] text-rf-muted/50 hover:text-rf-accent transition-colors duration-300"
+              className="text-[12px] text-white/50 hover:text-rf-ochre transition-colors duration-300"
             >
               Privacy
             </Link>
             <Link
               href="/terms"
-              className="text-[13px] text-rf-muted/50 hover:text-rf-accent transition-colors duration-300"
+              className="text-[12px] text-white/50 hover:text-rf-ochre transition-colors duration-300"
             >
               Terms
             </Link>
-            <span className="text-[13px] text-rf-muted/40">
+            <span className="text-[12px] text-white/40">
               {SITE.copyright}
             </span>
           </div>

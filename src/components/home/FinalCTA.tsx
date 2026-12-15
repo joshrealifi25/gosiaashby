@@ -16,13 +16,13 @@ export function FinalCTA() {
   return (
     <section
       ref={ref}
-      className="relative bg-rf-accent text-rf-text-dark flex flex-col justify-center overflow-hidden"
+      className="relative bg-rf-surface-alt text-rf-text-dark flex flex-col justify-center overflow-hidden"
     >
       <motion.span
         initial={{ opacity: 0 }}
         animate={inView ? { opacity: 1 } : { opacity: 0 }}
         transition={{ duration: 0.6, ease }}
-        className="rf-block-name absolute top-8 left-6 md:left-12 lg:left-20 text-rf-text-dark/60 z-10"
+        className="rf-block-name absolute top-8 left-6 md:left-12 lg:left-20 text-rf-accent z-10"
       >
         CONTACT
       </motion.span>
@@ -30,10 +30,10 @@ export function FinalCTA() {
       <div className="px-4 sm:px-6 md:px-12 lg:px-20 xl:px-32 py-20 md:py-36 flex flex-col items-center text-center relative z-10">
         <h2 className="rf-display-mega text-rf-text-dark max-w-6xl">
           <LineReveal delay={0.2} className="block">
-            <span className="text-rf-text-dark">WHAT IS YOUR</span>
+            <span className="text-rf-text-dark">What is your</span>
           </LineReveal>
           <LineReveal delay={0.35} className="block">
-            <span className="text-rf-text-dark">HOME WORTH?</span>
+            <span className="text-rf-text-dark italic">home worth?</span>
           </LineReveal>
         </h2>
 
@@ -43,15 +43,12 @@ export function FinalCTA() {
           transition={{ duration: 0.7, delay: 0.4, ease }}
           className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 mt-12 md:mt-16"
         >
-          <Link
-            href="/contact"
-            className="rf-btn-ghost border-rf-text-dark text-rf-text-dark hover:bg-rf-text-dark hover:text-rf-accent"
-          >
-            Get a Free Valuation
+          <Link href="/contact?interest=valuation" className="rf-btn-solid">
+            Request a Valuation from {AGENT.firstName}
           </Link>
           <Link
             href="/about"
-            className="rf-btn-ghost border-rf-text-dark text-rf-text-dark hover:bg-rf-text-dark hover:text-rf-accent"
+            className="rf-btn-ghost border-rf-text-dark text-rf-text-dark"
           >
             Meet {AGENT.firstName}
           </Link>

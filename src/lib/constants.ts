@@ -21,7 +21,7 @@ export const SITE = {
     agentDisplay: `DRE #${AGENT.dre || "pending"}`,
     brokerage: AGENT.brokerage.dre,
     brokerageDisplay: `DRE #${AGENT.brokerage.dre}`,
-    disclaimer: `Information deemed reliable but not guaranteed. ${AGENT.name}, California DRE #${AGENT.dre || "pending"}. ${AGENT.brokerage.legalName}, California Department of Real Estate License #${AGENT.brokerage.dre}.`,
+    disclaimer: `Information deemed reliable but not guaranteed. ${AGENT.name}, California DRE #${AGENT.dre || "pending"}. ${AGENT.brokerage.legalName}, California Department of Real Estate License #${AGENT.brokerage.dre}. ${AGENT.brokerage.notice}`,
   },
   social: AGENT.social,
   copyright: `© ${new Date().getFullYear()} ${AGENT.name}. All rights reserved.`,
@@ -35,17 +35,32 @@ export interface NavLink {
 }
 
 export const NAV_LINKS: readonly NavLink[] = [
-  { label: "Buy", href: "/buy" },
-  { label: "Sell", href: "/sell" },
+  {
+    label: "Buy",
+    href: "/buy",
+    children: [
+      { label: "Buyer's Guide", href: "/buy" },
+      { label: "Mortgage Calculator", href: "/mortgage-calculator" },
+    ],
+  },
+  {
+    label: "Sell",
+    href: "/sell",
+    children: [
+      { label: "Seller's Guide", href: "/sell" },
+      { label: "What's My Home Worth?", href: "/contact?interest=valuation" },
+    ],
+  },
   {
     label: "Properties",
     href: "/listings",
     children: [
-      { label: "Featured Listings", href: "/listings" },
-      { label: "Sold Properties", href: "/properties/sold" },
+      { label: "Current Listings", href: "/listings" },
+      { label: "Sold", href: "/properties/sold" },
     ],
   },
   { label: "About", href: "/about" },
+  { label: "Reviews", href: "/reviews" },
   { label: "Contact", href: "/contact" },
 ] as const;
 

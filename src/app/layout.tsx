@@ -17,7 +17,7 @@ const cormorant = Cormorant_Garamond({
   weight: ["300", "400", "500", "600", "700"],
 });
 
-const TITLE = `${AGENT.name} | ${AGENT.heroMarkets} Real Estate`;
+const TITLE = `${AGENT.name} | ${AGENT.region} Real Estate`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(AGENT.domain),

@@ -11,7 +11,7 @@ export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Sold Properties",
-  description: `Explore homes ${AGENT.name} has helped clients sell and buy across ${AGENT.heroMarkets}.`,
+  description: `Explore homes ${AGENT.name} has helped clients sell and buy across ${AGENT.region}.`,
 };
 
 export default async function SoldPropertiesPage() {

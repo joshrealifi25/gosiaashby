@@ -11,7 +11,7 @@ export const revalidate = 900;
 
 export const metadata: Metadata = {
   title: "Featured Listings",
-  description: `Browse ${AGENT.name}'s current listings across ${AGENT.heroMarkets}.`,
+  description: `Browse ${AGENT.name}'s current listings across ${AGENT.region}.`,
 };
 
 export default async function ListingsPage() {

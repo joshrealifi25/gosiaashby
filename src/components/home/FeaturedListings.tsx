@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { Listing } from "@/types/property";
 import { Reveal } from "@/components/motion/Reveal";
 import { LineReveal } from "@/components/motion/LineReveal";
+import { AGENT } from "@/config/agent";
 import { ListingCredit } from "@/components/idx/ListingCredit";
 
 const formatPrice = (price: number) =>
@@ -18,16 +19,16 @@ export function FeaturedListings({ listings }: { listings: Listing[] }) {
   // No actives right now — skip the section rather than show an empty grid.
   if (listings.length === 0) return null;
   return (
-    <section className="rf-section bg-rf-surface py-20 md:py-32 relative">
+    <section className="rf-section bg-rf-page py-20 md:py-32 relative">
       <div className="px-6 md:px-12">
         {/* Header */}
-        <p className="rf-eyebrow text-rf-accent mb-4">LISTINGS</p>
-        <h2 className="rf-display text-white mb-4">
-          <LineReveal>FEATURED</LineReveal>
-          <LineReveal delay={0.1}>LISTINGS</LineReveal>
+        <p className="rf-eyebrow text-rf-accent mb-4">Current Listings</p>
+        <h2 className="rf-display text-rf-heading mb-4">
+          <LineReveal>Homes for sale,</LineReveal>
+          <LineReveal delay={0.1}>represented by {AGENT.firstName}.</LineReveal>
         </h2>
 
-        <div className="h-px bg-white/10 mb-16 md:mb-20" />
+        <div className="h-px bg-rf-border mb-16 md:mb-20" />
 
         {/* Card grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
@@ -46,10 +47,10 @@ export function FeaturedListings({ listings }: { listings: Listing[] }) {
                 </div>
 
                 <div className="pt-5 pb-6">
-                  <p className="font-sans font-bold text-xl text-white">
+                  <p className="font-serif text-2xl text-rf-heading">
                     {formatPrice(listing.price)}
                   </p>
-                  <p className="rf-eyebrow text-white mt-2">
+                  <p className="rf-eyebrow text-rf-heading mt-2">
                     {listing.address}
                   </p>
                   <p className="rf-body-sm text-rf-muted mt-1">
@@ -69,7 +70,7 @@ export function FeaturedListings({ listings }: { listings: Listing[] }) {
         {/* CTA */}
         <Reveal>
           <div className="mt-16 md:mt-20">
-            <Link href="/listings" className="rf-btn-ghost text-white border-white">
+            <Link href="/listings" className="rf-btn-ghost text-rf-heading border-rf-heading">
               View All Listings &rarr;
             </Link>
           </div>

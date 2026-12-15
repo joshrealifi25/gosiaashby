@@ -13,26 +13,33 @@
   --font-heading: var(--font-sans);
   --font-mono: ui-monospace, monospace;
 
-  /* Palette — TODO(confirm): champagne accent is a placeholder until Gosia's brand colors arrive */
-  --color-rf-black: #000000;
+  /*
+   * Palette — from Gosia's intake (2026-12-13): "black, white, red and yellow
+   * with warm neutrals, clean modern editorial". Warm cream page, ink text,
+   * a deep red accent used sparingly, ochre as the secondary highlight.
+   * Hex values are our interpretation — confirm against her logo files.
+   */
+  --color-rf-black: #141210;
   --color-rf-white: #ffffff;
-  --color-rf-gray: #f1f1f1;
-  --color-rf-accent: #c9a96e;
-  --color-rf-accent-soft: #d8bf8f;
-  --color-rf-accent-dark: #a88a4f;
+  --color-rf-gray: #efe9e1;
+  --color-rf-accent: #a8322a;
+  --color-rf-accent-soft: #c2493f;
+  --color-rf-accent-dark: #86261f;
+  --color-rf-ochre: #c9962f;
+  --color-rf-taupe: #8a7d6e;
 
   /* Semantic aliases */
-  --color-rf-page: #000000;
-  --color-rf-surface: #0a0a0a;
-  --color-rf-surface-alt: #111111;
-  --color-rf-text: #ffffff;
-  --color-rf-text-dark: #000000;
-  --color-rf-heading: #ffffff;
-  --color-rf-heading-dark: #000000;
-  --color-rf-muted: #888888;
-  --color-rf-border: #2a2a2a;
-  --color-rf-overlay: rgba(0, 0, 0, 0.2);
-  --color-rf-overlay-heavy: rgba(0, 0, 0, 0.6);
+  --color-rf-page: #f7f3ed;
+  --color-rf-surface: #efe8de;
+  --color-rf-surface-alt: #e6dccf;
+  --color-rf-text: #2a2622;
+  --color-rf-text-dark: #141210;
+  --color-rf-heading: #141210;
+  --color-rf-heading-dark: #141210;
+  --color-rf-muted: #6f665c;
+  --color-rf-border: #d9cec0;
+  --color-rf-overlay: rgba(20, 18, 16, 0.2);
+  --color-rf-overlay-heavy: rgba(20, 18, 16, 0.6);
 
   /* shadcn overrides */
   --color-card: var(--card);
@@ -59,24 +66,24 @@
 }
 
 :root {
-  --background: #000000;
-  --foreground: #ffffff;
-  --card: #000000;
-  --card-foreground: #ffffff;
-  --popover: #000000;
-  --popover-foreground: #ffffff;
-  --primary: #c9a96e;
-  --primary-foreground: #000000;
-  --secondary: #f1f1f1;
-  --secondary-foreground: #000000;
-  --muted: #1a1a1a;
-  --muted-foreground: #666666;
-  --accent: #c9a96e;
-  --accent-foreground: #000000;
-  --destructive: #ef4444;
-  --border: #2a2a2a;
-  --input: #2a2a2a;
-  --ring: #c9a96e;
+  --background: #f7f3ed;
+  --foreground: #2a2622;
+  --card: #ffffff;
+  --card-foreground: #2a2622;
+  --popover: #ffffff;
+  --popover-foreground: #2a2622;
+  --primary: #a8322a;
+  --primary-foreground: #ffffff;
+  --secondary: #efe8de;
+  --secondary-foreground: #141210;
+  --muted: #efe8de;
+  --muted-foreground: #6f665c;
+  --accent: #a8322a;
+  --accent-foreground: #ffffff;
+  --destructive: #b42318;
+  --border: #d9cec0;
+  --input: #d9cec0;
+  --ring: #a8322a;
   --radius: 0;
 }
 
@@ -97,8 +104,8 @@
   }
 
   ::selection {
-    background-color: rgba(201, 169, 110, 0.3);
-    color: #ffffff;
+    background-color: rgba(201, 150, 47, 0.3);
+    color: #141210;
   }
 }
 
@@ -111,78 +118,74 @@
 
   /* Hero / massive display  - 48-56px, weight 800, uppercase */
   .rf-display {
-    font-family: var(--font-sans);
-    font-weight: 800;
-    letter-spacing: -0.048em;
-    line-height: 0.83;
-    font-size: clamp(2rem, 4vw, 3.5rem);
-    text-transform: uppercase;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 1.02;
+    font-size: clamp(2.5rem, 5.5vw, 5rem);
   }
 
   /* Mega CTA  - 144px equivalent, weight 800, uppercase */
   .rf-display-mega {
-    font-family: var(--font-sans);
-    font-weight: 800;
-    letter-spacing: -0.048em;
-    line-height: 0.83;
-    font-size: clamp(3rem, 10vw, 9rem);
-    text-transform: uppercase;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 0.98;
+    font-size: clamp(3rem, 8vw, 7.5rem);
   }
 
   .rf-display-sm {
-    font-family: var(--font-sans);
-    font-weight: 800;
-    letter-spacing: -0.048em;
-    line-height: 0.83;
-    font-size: clamp(1.5rem, 3vw, 3rem);
-    text-transform: uppercase;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+    font-size: clamp(2rem, 3.5vw, 3.25rem);
   }
 
   /* H2  - sans-serif bold */
   .rf-h2 {
-    font-family: var(--font-sans);
-    font-weight: 800;
-    letter-spacing: -0.048em;
-    line-height: 0.83;
-    font-size: clamp(1.5rem, 3vw, 3rem);
-    text-transform: uppercase;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.08;
+    font-size: clamp(1.875rem, 3.2vw, 3rem);
   }
 
   /* H3  - serif accent (TimesNewRoman equivalent) */
   .rf-h3 {
     font-family: var(--font-serif);
     font-weight: 400;
-    letter-spacing: -0.032em;
-    line-height: 1;
-    font-size: clamp(1.25rem, 3vw, 3rem);
+    letter-spacing: -0.005em;
+    line-height: 1.15;
+    font-size: clamp(1.375rem, 2.2vw, 2rem);
   }
 
   /* Eyebrow / label  - 13px, bold, uppercase */
   .rf-eyebrow {
     font-family: var(--font-sans);
-    font-weight: 700;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: -0.032em;
-    font-size: 0.8125rem;
-    line-height: 1.077;
+    letter-spacing: 0.16em;
+    font-size: 0.6875rem;
+    line-height: 1.3;
   }
 
   /* Body text  - readable for paragraphs while keeping the bold, tight RF feel */
   .rf-body {
     font-family: var(--font-sans);
-    font-weight: 500;
-    line-height: 1.5;
-    font-size: 0.875rem;
-    letter-spacing: -0.02em;
+    font-weight: 400;
+    line-height: 1.7;
+    font-size: 1rem;
+    letter-spacing: 0;
   }
 
   /* Label text  - fame estate 13px bold uppercase for short labels/captions */
   .rf-label {
     font-family: var(--font-sans);
-    font-weight: 700;
-    line-height: 1.077;
-    font-size: 0.8125rem;
-    letter-spacing: -0.032em;
+    font-weight: 600;
+    line-height: 1.3;
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
   }
 
@@ -190,18 +193,18 @@
   .rf-body-serif {
     font-family: var(--font-serif);
     font-weight: 400;
-    line-height: 1.15;
-    font-size: clamp(1rem, 1.5vw + 0.25rem, 2.25rem);
-    letter-spacing: -0.032em;
+    line-height: 1.35;
+    font-size: clamp(1.25rem, 1.6vw + 0.25rem, 1.875rem);
+    letter-spacing: -0.005em;
   }
 
   /* Small body  - regular weight, non-uppercase for readable passages */
   .rf-body-sm {
     font-family: var(--font-sans);
-    font-weight: 500;
-    line-height: 1.4;
-    font-size: 0.875rem;
-    letter-spacing: -0.02em;
+    font-weight: 400;
+    line-height: 1.65;
+    font-size: 0.9375rem;
+    letter-spacing: 0;
   }
 
   /* Section spacing  - edge-to-edge with 8px insets like Fame */
@@ -226,9 +229,9 @@
   .rf-btn-primary {
     @apply inline-flex items-center gap-2;
     font-family: var(--font-sans);
-    font-weight: 700;
-    font-size: 0.8125rem;
-    letter-spacing: -0.032em;
+    font-weight: 600;
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     line-height: 1.077;
     color: currentColor;
@@ -244,9 +247,9 @@
   .rf-btn-ghost {
     @apply inline-flex items-center gap-2;
     font-family: var(--font-sans);
-    font-weight: 700;
-    font-size: 0.8125rem;
-    letter-spacing: -0.032em;
+    font-weight: 600;
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     line-height: 1.077;
     color: currentColor;
@@ -259,15 +262,35 @@
   .rf-btn-ghost:hover {
     background: var(--color-rf-accent);
     border-color: var(--color-rf-accent);
-    color: #000;
+    color: #fff;
+  }
+
+  /* Solid ink button — the primary call to action on light sections */
+  .rf-btn-solid {
+    @apply inline-flex items-center gap-2;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1.077;
+    color: #fff;
+    background: var(--color-rf-black);
+    border: 1px solid var(--color-rf-black);
+    padding: 14px 26px;
+    transition: all 0.3s cubic-bezier(0.83, 0, 0.17, 1);
+  }
+  .rf-btn-solid:hover {
+    background: var(--color-rf-accent);
+    border-color: var(--color-rf-accent);
   }
 
   .rf-btn-text {
     @apply inline-flex items-center gap-2;
     font-family: var(--font-sans);
-    font-weight: 700;
-    font-size: 0.8125rem;
-    letter-spacing: -0.032em;
+    font-weight: 600;
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     line-height: 1.077;
     color: var(--color-rf-accent);
@@ -296,7 +319,7 @@
   .rf-burger-line {
     display: block;
     height: 1px;
-    background: #ffffff;
+    background: currentColor;
     transform-origin: right;
     transition: transform 0.5s cubic-bezier(0.83, 0, 0.17, 1),
                 width 0.5s cubic-bezier(0.83, 0, 0.17, 1),
@@ -359,9 +382,9 @@
   /* Block section label  - absolute positioned section name */
   .rf-block-name {
     font-family: var(--font-sans);
-    font-weight: 700;
-    font-size: 0.8125rem;
-    letter-spacing: -0.032em;
+    font-weight: 600;
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     line-height: 1.077;
     position: absolute;
@@ -448,7 +471,7 @@
   width: 18px;
   height: 18px;
   border-radius: 999px;
-  background: rgba(34, 195, 213, 0.25);
+  background: rgba(168, 50, 42, 0.2);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -459,8 +482,8 @@
   width: 9px;
   height: 9px;
   border-radius: 999px;
-  background: #22c3d5;
-  box-shadow: 0 0 8px rgba(34, 195, 213, 0.8);
+  background: #a8322a;
+  box-shadow: 0 0 6px rgba(168, 50, 42, 0.6);
 }
 .rf-map-pin:hover {
   transform: scale(1.4);
