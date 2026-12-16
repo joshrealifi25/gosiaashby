@@ -12,6 +12,7 @@ import { CTASection } from "@/components/shared/MaterialTextureSection";
 import { AGENT, YEARS_EXPERIENCE } from "@/config/agent";
 import { SITE } from "@/lib/constants";
 import { getAgentStats, isSampleData } from "@/lib/trestle";
+import { PageHero } from "@/components/layout/PageHero";
 
 export const revalidate = 3600;
 
@@ -47,34 +48,21 @@ export default async function AboutPage() {
       <SiteHeader />
       <main id="main-content">
         {/* Hero with full-bleed property image */}
-        <section className="relative min-h-[70vh] md:min-h-[80vh] flex items-end overflow-hidden">
-          <Image
-            src="/images/hero/hero-slide-3.jpg"
-            alt="Southern California home"
-            fill
-            className="object-cover"
-            sizes="100vw"
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/10" />
-          <div className="relative z-10 px-6 md:px-12 lg:px-20 xl:px-32 pb-16 md:pb-24 w-full">
-            <div className="max-w-5xl">
+        <PageHero image="/images/hero/hero-slide-3.jpg" alt="Southern California home">
               <Reveal>
-                <p className="rf-eyebrow text-white/70 mb-6">About {AGENT.firstName}</p>
+                <p className="rf-eyebrow text-rf-accent mb-6">About {AGENT.firstName}</p>
               </Reveal>
-              <h1 className="rf-display text-white max-w-4xl">
+              <h1 className="rf-display text-rf-heading max-w-4xl">
                 <LineReveal delay={0.1}>{AGENT.name}</LineReveal>
               </h1>
               <Reveal delay={0.2}>
-                <p className="rf-body text-white/70 max-w-2xl mt-8">
+                <p className="rf-body text-rf-muted max-w-2xl mt-8">
                   {AGENT.title} &middot; {AGENT.subtitle}
                   <br />
                   {AGENT.brokerage.name} &middot; {SITE.dre.agentDisplay}
                 </p>
               </Reveal>
-            </div>
-          </div>
-        </section>
+                    </PageHero>
 
         {/* Bio with headshot */}
         <PageSection className="bg-rf-surface" width="lg">

@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 
-const FAME_EASE = [0.83, 0, 0.17, 1] as const;
+const SOFT_EASE = [0.25, 0.1, 0.25, 1] as const;
 
 interface RevealProps {
   children: React.ReactNode;
@@ -18,8 +18,8 @@ export function Reveal({
   children,
   className,
   delay = 0,
-  duration = 0.55,
-  y = 24,
+  duration = 0.9,
+  y = 14,
   once = true,
 }: RevealProps) {
   const ref = useRef(null);
@@ -33,7 +33,7 @@ export function Reveal({
       transition={{
         duration,
         delay,
-        ease: FAME_EASE,
+        ease: SOFT_EASE,
       }}
       className={className}
     >
@@ -85,7 +85,7 @@ export function RevealChild({
         visible: {
           opacity: 1,
           y: 0,
-          transition: { duration: 0.9, ease: FAME_EASE },
+          transition: { duration: 0.9, ease: SOFT_EASE },
         },
       }}
       className={className}

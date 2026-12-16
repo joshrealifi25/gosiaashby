@@ -12,6 +12,7 @@ import { CTASection } from "@/components/shared/MaterialTextureSection";
 import { testimonials } from "@/data/testimonials";
 import { AGENT } from "@/config/agent";
 import { SITE } from "@/lib/constants";
+import { PageHero } from "@/components/layout/PageHero";
 
 export const metadata: Metadata = {
   title: `Buy a Home in ${AGENT.region} | ${AGENT.name}`,
@@ -128,22 +129,11 @@ export default function BuyPage() {
       <SiteHeader />
       <main id="main-content">
         {/* Hero with full-bleed property image */}
-        <section className="relative min-h-[70vh] md:min-h-[80vh] flex items-end overflow-hidden">
-          <Image
-            src="/images/hero/hero-slide-2.jpg"
-            alt="California home interior"
-            fill
-            className="object-cover"
-            sizes="100vw"
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/10" />
-          <div className="relative z-10 px-6 md:px-12 lg:px-20 xl:px-32 pb-16 md:pb-24 w-full">
-            <div className="max-w-5xl">
+        <PageHero image="/images/hero/hero-slide-2.jpg" alt="California home interior">
               <Reveal>
-                <p className="rf-eyebrow text-white/70 mb-6">Buyer Representation</p>
+                <p className="rf-eyebrow text-rf-accent mb-6">Buyer Representation</p>
               </Reveal>
-              <h1 className="rf-display text-white max-w-4xl">
+              <h1 className="rf-display text-rf-heading max-w-4xl">
                 <LineReveal delay={0.1}>
                   Know what it&apos;s worth
                 </LineReveal>
@@ -152,7 +142,7 @@ export default function BuyPage() {
                 </LineReveal>
               </h1>
               <Reveal delay={0.2}>
-                <p className="rf-body text-white/70 max-w-2xl mt-8">
+                <p className="rf-body text-rf-muted max-w-2xl mt-8">
                   Buying a home is one of the most significant decisions you
                   will make. {AGENT.firstName} brings pricing clarity, local expertise,
                   and relentless advocacy to every step of the process.
@@ -160,17 +150,15 @@ export default function BuyPage() {
               </Reveal>
               <HorizontalReveal from="left" distance={100}>
                 <div className="flex flex-col sm:flex-row gap-4 mt-10">
-                  <Link href="/contact" className="rf-btn-primary text-white">
-                    Start Buying Smarter
+                  <Link href="/contact" className="rf-btn-solid">
+                    Start your search
                   </Link>
-                  <Link href="/properties/sold" className="rf-btn-ghost text-white border-white/30">
-                    View Sold Properties
+                  <Link href="/properties/sold" className="rf-btn-ghost text-rf-heading">
+                    View my sales
                   </Link>
                 </div>
               </HorizontalReveal>
-            </div>
-          </div>
-        </section>
+                    </PageHero>
 
         <PageSection className="bg-rf-surface" width="xl">
           <Reveal>
@@ -335,7 +323,7 @@ export default function BuyPage() {
           eyebrow="Ready to Buy?"
           heading="Start buying smarter."
           body={`Schedule a relaxed conversation with ${AGENT.firstName} to talk through the market and find the right home.`}
-          primaryCta="Start Buying Smarter"
+          primaryCta="Start your search"
           primaryHref="/contact"
           secondaryCta={`Call ${AGENT.firstName}`}
           secondaryHref={SITE.phoneHref}

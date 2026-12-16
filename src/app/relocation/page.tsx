@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { PageSection } from "@/components/layout/PageSection";
@@ -15,6 +14,7 @@ import {
   lifestyleMatches,
   relocationSteps,
 } from "@/data/relocation";
+import { PageHero } from "@/components/layout/PageHero";
 
 export const metadata: Metadata = {
   title: `Relocating to ${AGENT.region} | ${AGENT.name}`,
@@ -27,36 +27,23 @@ export default function RelocationPage() {
     <>
       <SiteHeader />
       <main id="main-content">
-        <section className="relative min-h-[70vh] md:min-h-[80vh] flex items-end overflow-hidden">
-          <Image
-            src="/images/hero/hero-slide-1.jpg"
-            alt="Westside Los Angeles home"
-            fill
-            className="object-cover"
-            sizes="100vw"
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/10" />
-          <div className="relative z-10 px-6 md:px-12 lg:px-20 xl:px-32 pb-16 md:pb-24 w-full">
-            <div className="max-w-5xl">
+        <PageHero image="/images/hero/hero-slide-1.jpg" alt="Westside Los Angeles home">
               <Reveal>
-                <p className="rf-eyebrow text-white/70 mb-6">Relocation Guide</p>
+                <p className="rf-eyebrow text-rf-accent mb-6">Relocation Guide</p>
               </Reveal>
-              <h1 className="rf-display text-white max-w-4xl">
+              <h1 className="rf-display text-rf-heading max-w-4xl">
                 <LineReveal delay={0.1}>Moving to the Westside,</LineReveal>
                 <LineReveal delay={0.18}>without the guesswork.</LineReveal>
               </h1>
               <Reveal delay={0.2}>
-                <p className="rf-body text-white/70 max-w-2xl mt-8">
+                <p className="rf-body text-rf-muted max-w-2xl mt-8">
                   Whether you&apos;re coming from across town, across the
                   country or from overseas, {AGENT.firstName} helps you find the
                   right neighborhood, understand the costs, and buy with
                   confidence, even from a distance.
                 </p>
               </Reveal>
-            </div>
-          </div>
-        </section>
+                    </PageHero>
 
         {/* Choosing a neighborhood */}
         <PageSection className="bg-rf-surface" width="xl">

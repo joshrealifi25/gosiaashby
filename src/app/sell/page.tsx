@@ -12,6 +12,7 @@ import { WipeReveal } from "@/components/motion/WipeReveal";
 import { CTASection } from "@/components/shared/MaterialTextureSection";
 import { SITE } from "@/lib/constants";
 import { AGENT } from "@/config/agent";
+import { PageHero } from "@/components/layout/PageHero";
 
 export const metadata: Metadata = {
   title: `Sell Your Home in ${AGENT.region} | ${AGENT.name}`,
@@ -126,28 +127,17 @@ export default function SellPage() {
       <SiteHeader />
       <main id="main-content">
         {/* Hero with full-bleed property image */}
-        <section className="relative min-h-[70vh] md:min-h-[80vh] flex items-end overflow-hidden">
-          <Image
-            src="/images/hero/hero-slide-1.jpg"
-            alt="California property exterior"
-            fill
-            className="object-cover"
-            sizes="100vw"
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/10" />
-          <div className="relative z-10 px-6 md:px-12 lg:px-20 xl:px-32 pb-16 md:pb-24 w-full">
-            <div className="max-w-5xl">
+        <PageHero image="/images/hero/hero-slide-1.jpg" alt="California property exterior">
               <Reveal>
-                <p className="rf-eyebrow text-white/70 mb-6">Seller Representation</p>
+                <p className="rf-eyebrow text-rf-accent mb-6">Seller Representation</p>
               </Reveal>
-              <h1 className="rf-display text-white max-w-4xl">
+              <h1 className="rf-display text-rf-heading max-w-4xl">
                 <LineReveal delay={0.1}>Price with confidence.</LineReveal>
                 <LineReveal delay={0.2}>Launch with intention.</LineReveal>
                 <LineReveal delay={0.3}>Sell with leverage.</LineReveal>
               </h1>
               <Reveal delay={0.4}>
-                <p className="rf-body text-white/70 max-w-2xl mt-8">
+                <p className="rf-body text-rf-muted max-w-2xl mt-8">
                   Your home is more than a listing. It is a financial milestone,
                   a personal chapter, and a strategic opportunity.{" "}
                   {AGENT.firstName} treats it that way.
@@ -155,17 +145,15 @@ export default function SellPage() {
               </Reveal>
               <HorizontalReveal from="left" distance={80}>
                 <div className="flex flex-col sm:flex-row gap-4 mt-10">
-                  <Link href="/contact" className="rf-btn-primary text-white">
-                    Plan Your Sale
+                  <Link href="/contact" className="rf-btn-solid">
+                    Plan your sale
                   </Link>
-                  <Link href="/properties/sold" className="rf-btn-ghost text-white border-white/30">
-                    See My Results
+                  <Link href="/properties/sold" className="rf-btn-ghost text-rf-heading">
+                    See my results
                   </Link>
                 </div>
               </HorizontalReveal>
-            </div>
-          </div>
-        </section>
+                    </PageHero>
 
         <PageSection className="bg-rf-surface" width="md">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-start">
@@ -370,7 +358,7 @@ export default function SellPage() {
           eyebrow="Ready to Sell?"
           heading="Plan your sale with confidence."
           body={`Schedule a private consultation. ${AGENT.firstName} will walk through your property, the market, and the strategy that fits your goals.`}
-          primaryCta="Plan Your Sale"
+          primaryCta="Plan your sale"
           primaryHref="/contact"
           secondaryCta={`Call ${AGENT.firstName}`}
           secondaryHref={SITE.phoneHref}

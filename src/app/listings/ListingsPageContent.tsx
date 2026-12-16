@@ -1,44 +1,31 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { PageSection } from "@/components/layout/PageSection";
 import { Reveal } from "@/components/motion/Reveal";
 import { LineReveal } from "@/components/motion/LineReveal";
 import { WipeReveal } from "@/components/motion/WipeReveal";
 import { PropertyCard } from "@/components/shared/PropertyCard";
 import type { Listing } from "@/types/property";
+import { PageHero } from "@/components/layout/PageHero";
 
 export function ListingsPageContent({ listings }: { listings: Listing[] }) {
   return (
     <>
-      <section className="relative min-h-[60vh] md:min-h-[70vh] flex items-end overflow-hidden">
-        <Image
-          src="/images/properties/1432-camden.jpg"
-          alt="Featured California property"
-          fill
-          className="object-cover"
-          sizes="100vw"
-          priority
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/10" />
-        <div className="relative z-10 px-6 md:px-12 lg:px-20 xl:px-32 pb-16 md:pb-24 w-full">
-          <div className="max-w-5xl">
+      <PageHero image="/images/properties/1432-camden.jpg" alt="Featured California property">
             <Reveal>
-              <p className="rf-eyebrow text-white/70 mb-6">Current Listings</p>
+              <p className="rf-eyebrow text-rf-accent mb-6">Current Listings</p>
             </Reveal>
-            <h1 className="rf-display text-white mb-6">
+            <h1 className="rf-display text-rf-heading mb-6">
               <LineReveal>Featured properties.</LineReveal>
             </h1>
             <Reveal delay={0.2}>
-              <p className="rf-body text-white/70 max-w-2xl">
+              <p className="rf-body text-rf-muted max-w-2xl">
                 Each property is positioned with intention. Priced with data,
                 presented with care, and marketed to create momentum.
               </p>
             </Reveal>
-          </div>
-        </div>
-      </section>
+                </PageHero>
 
       <PageSection className="bg-rf-surface" width="full">
         {/* Inventory renders instantly — no scroll-triggered animation */}

@@ -2,13 +2,13 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { PageSection } from "@/components/layout/PageSection";
 import { Reveal } from "@/components/motion/Reveal";
 import { LineReveal } from "@/components/motion/LineReveal";
 import { HorizontalReveal } from "@/components/motion/HorizontalReveal";
 import { SITE } from "@/lib/constants";
 import { AGENT } from "@/config/agent";
+import { PageHero } from "@/components/layout/PageHero";
 
 type FormStatus = "idle" | "submitting" | "success" | "error";
 
@@ -69,34 +69,21 @@ export function ContactPageContent({
 
   return (
     <>
-      <section className="relative min-h-[60vh] md:min-h-[70vh] flex items-end overflow-hidden">
-        <Image
-          src="/images/hero/hero-main.jpg"
-          alt="Westside Los Angeles home"
-          fill
-          className="object-cover"
-          sizes="100vw"
-          priority
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/10" />
-        <div className="relative z-10 px-6 md:px-12 lg:px-20 xl:px-32 pb-16 md:pb-24 w-full">
-          <div className="max-w-5xl">
+      <PageHero image="/images/hero/hero-main.jpg" alt="Westside Los Angeles home">
             <Reveal>
-              <p className="rf-eyebrow text-white/70 mb-6">Contact</p>
+              <p className="rf-eyebrow text-rf-accent mb-6">Contact</p>
             </Reveal>
-            <h1 className="rf-display text-white mb-6">
+            <h1 className="rf-display text-rf-heading mb-6">
               <LineReveal>Start the conversation.</LineReveal>
             </h1>
             <Reveal delay={0.2}>
-              <p className="rf-body text-white/70 max-w-2xl">
+              <p className="rf-body text-rf-muted max-w-2xl">
                 Whether you&apos;re ready to buy, sell, or simply weighing your
                 options, {AGENT.firstName} responds personally &mdash; thoughtful
                 guidance, no pressure.
               </p>
             </Reveal>
-          </div>
-        </div>
-      </section>
+                </PageHero>
 
       <PageSection className="bg-rf-surface" width="full">
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-16">

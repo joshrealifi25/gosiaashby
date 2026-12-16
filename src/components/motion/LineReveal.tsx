@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 
-const FAME_EASE = [0.83, 0, 0.17, 1] as const;
+const SOFT_EASE = [0.25, 0.1, 0.25, 1] as const;
 
 interface LineRevealProps {
   children: React.ReactNode;
@@ -15,19 +15,20 @@ interface LineRevealProps {
 export function LineReveal({
   children,
   delay = 0,
-  duration = 1.2,
+  duration = 1,
   className,
 }: LineRevealProps) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <span ref={ref} className={`block overflow-hidden ${className ?? ""}`}>
+    <span ref={ref} className={`block ${className ?? ""}`}>
+      {/* A soft fade rather than the template's masked slide-up. */}
       <motion.span
         className="block"
-        initial={{ y: "100%" }}
-        animate={inView ? { y: "0%" } : { y: "100%" }}
-        transition={{ duration, delay, ease: FAME_EASE }}
+        initial={{ opacity: 0, y: 10 }}
+        animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+        transition={{ duration, delay, ease: SOFT_EASE }}
       >
         {children}
       </motion.span>

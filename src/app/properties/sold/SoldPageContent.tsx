@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from "react";
 import dynamic from "next/dynamic";
-import Image from "next/image";
 import Link from "next/link";
 import { PageSection } from "@/components/layout/PageSection";
 import { Reveal } from "@/components/motion/Reveal";
@@ -10,6 +9,7 @@ import { LineReveal } from "@/components/motion/LineReveal";
 import { PropertyCard } from "@/components/shared/PropertyCard";
 import type { SoldProperty } from "@/types/property";
 import { AGENT } from "@/config/agent";
+import { PageHero } from "@/components/layout/PageHero";
 
 // Leaflet needs the browser — skip SSR for the map only.
 const SoldMap = dynamic(
@@ -47,34 +47,21 @@ export function SoldPageContent({ properties }: { properties: SoldProperty[] }) 
 
   return (
     <>
-      <section className="relative min-h-[60vh] md:min-h-[70vh] flex items-end overflow-hidden">
-        <Image
-          src="/images/properties/10390-la-grange.jpg"
-          alt="Recently sold California property"
-          fill
-          className="object-cover"
-          sizes="100vw"
-          priority
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/10" />
-        <div className="relative z-10 px-6 md:px-12 lg:px-20 xl:px-32 pb-16 md:pb-24 w-full">
-          <div className="max-w-5xl">
+      <PageHero image="/images/properties/10390-la-grange.jpg" alt="Recently sold California property">
             <Reveal>
-              <p className="rf-eyebrow text-white/70 mb-6">Track Record</p>
+              <p className="rf-eyebrow text-rf-accent mb-6">Track Record</p>
             </Reveal>
-            <h1 className="rf-display text-white mb-6">
+            <h1 className="rf-display text-rf-heading mb-6">
               <LineReveal>Properties I&apos;ve sold.</LineReveal>
             </h1>
             <Reveal delay={0.2}>
-              <p className="rf-body text-white/70 max-w-2xl">
+              <p className="rf-body text-rf-muted max-w-2xl">
                 Every sale tells a story of strategy, timing, and trust. Explore
                 my portfolio of successfully closed transactions across
                 California.
               </p>
             </Reveal>
-          </div>
-        </div>
-      </section>
+                </PageHero>
 
       {/* Sold map — every pin is a closed deal */}
       <PageSection className="bg-rf-surface pb-0 pt-12 md:pt-16" width="full">

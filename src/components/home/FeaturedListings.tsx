@@ -4,8 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Listing } from "@/types/property";
 import { Reveal } from "@/components/motion/Reveal";
-import { LineReveal } from "@/components/motion/LineReveal";
-import { AGENT } from "@/config/agent";
 
 const formatPrice = (price: number) =>
   new Intl.NumberFormat("en-US", {
@@ -18,16 +16,13 @@ export function FeaturedListings({ listings }: { listings: Listing[] }) {
   // No actives right now — skip the section rather than show an empty grid.
   if (listings.length === 0) return null;
   return (
-    <section className="rf-section bg-rf-page py-20 md:py-32 relative">
-      <div className="px-6 md:px-12">
+    <section className="bg-rf-page py-20 md:py-28 px-6 md:px-12 lg:px-20 xl:px-32">
+      <div className="max-w-6xl mx-auto">
         {/* Header */}
-        <p className="rf-eyebrow text-rf-accent mb-4">Current Listings</p>
-        <h2 className="rf-display text-rf-heading mb-4">
-          <LineReveal>Homes for sale,</LineReveal>
-          <LineReveal delay={0.1}>represented by {AGENT.firstName}.</LineReveal>
+        <p className="rf-eyebrow text-rf-accent mb-4">Current listings</p>
+        <h2 className="rf-h2 text-rf-heading mb-12">
+          Homes I&apos;m representing now.
         </h2>
-
-        <div className="h-px bg-rf-border mb-16 md:mb-20" />
 
         {/* Card grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
@@ -65,8 +60,8 @@ export function FeaturedListings({ listings }: { listings: Listing[] }) {
         {/* CTA */}
         <Reveal>
           <div className="mt-16 md:mt-20">
-            <Link href="/listings" className="rf-btn-ghost text-rf-heading border-rf-heading">
-              View All Listings &rarr;
+            <Link href="/listings" className="rf-btn-ghost text-rf-heading">
+              View all listings
             </Link>
           </div>
         </Reveal>
