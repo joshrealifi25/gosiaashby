@@ -63,12 +63,12 @@ export function SoldPageContent({ properties }: { properties: SoldProperty[] }) 
               <p className="rf-eyebrow text-white/70 mb-6">Track Record</p>
             </Reveal>
             <h1 className="rf-display text-white mb-6">
-              <LineReveal>Properties we&apos;ve sold.</LineReveal>
+              <LineReveal>Properties I&apos;ve sold.</LineReveal>
             </h1>
             <Reveal delay={0.2}>
               <p className="rf-body text-white/70 max-w-2xl">
                 Every sale tells a story of strategy, timing, and trust. Explore
-                our portfolio of successfully closed transactions across
+                my portfolio of successfully closed transactions across
                 California.
               </p>
             </Reveal>
@@ -79,7 +79,7 @@ export function SoldPageContent({ properties }: { properties: SoldProperty[] }) 
       {/* Sold map — every pin is a closed deal */}
       <PageSection className="bg-rf-surface pb-0 pt-12 md:pt-16" width="full">
         <p className="rf-eyebrow text-rf-accent mb-3">Every Pin, A Closed Deal</p>
-        <h2 className="rf-h2 mb-8">Our sales across California.</h2>
+        <h2 className="rf-h2 mb-8">My sales across California.</h2>
         <div className="relative z-0 isolate">
           <SoldMap properties={properties} />
         </div>

@@ -89,7 +89,7 @@ export async function POST(req: NextRequest) {
   if (!outcome.sent) {
     console.error("[contact] lead email failed:", outcome.detail, lead);
     return NextResponse.json(
-      { error: "Something went wrong sending your message. Please call us instead." },
+      { error: "Something went wrong sending your message. Please call or text instead." },
       { status: 500 },
     );
   }

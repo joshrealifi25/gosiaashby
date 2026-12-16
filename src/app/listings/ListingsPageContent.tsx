@@ -57,7 +57,7 @@ export function ListingsPageContent({ listings }: { listings: Listing[] }) {
                   : "Looking for something specific?"}
               </p>
               <Link href="/contact" className="rf-btn-primary text-xs">
-                Tell Us What You Need
+                Tell Me What You Need
               </Link>
             </div>
           </Reveal>
@@ -67,9 +67,9 @@ export function ListingsPageContent({ listings }: { listings: Listing[] }) {
       <PageSection className="bg-rf-page border-t border-rf-border" width="sm">
         <WipeReveal direction="up">
           <div className="text-center">
-            <h2 className="rf-h2 mb-6">See what we&apos;ve already sold.</h2>
+            <h2 className="rf-h2 mb-6">See what I&apos;ve already sold.</h2>
             <p className="rf-body text-rf-muted mb-8">
-              Explore our track record of successfully closed transactions
+              Explore my track record of successfully closed transactions
               across California.
             </p>
             <Link href="/properties/sold" className="rf-btn-ghost">

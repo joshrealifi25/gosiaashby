@@ -17,14 +17,14 @@ export default function NotFound() {
           </h1>
           <p className="text-rf-muted text-base md:text-lg leading-relaxed mb-12 max-w-md mx-auto">
             The page you are looking for may have moved or no longer exists.
-            Let us help you find what you need.
+            Let me help you find what you need.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link href="/" className="rf-btn-primary">
               Back to Home
             </Link>
             <Link href="/contact" className="rf-btn-ghost">
-              Contact Us
+              Contact Me
             </Link>
           </div>
 

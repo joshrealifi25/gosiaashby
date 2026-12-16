@@ -6,7 +6,6 @@ import type { Listing } from "@/types/property";
 import { Reveal } from "@/components/motion/Reveal";
 import { LineReveal } from "@/components/motion/LineReveal";
 import { AGENT } from "@/config/agent";
-import { ListingCredit } from "@/components/idx/ListingCredit";
 
 const formatPrice = (price: number) =>
   new Intl.NumberFormat("en-US", {
@@ -57,10 +56,6 @@ export function FeaturedListings({ listings }: { listings: Listing[] }) {
                     {listing.beds} Beds &middot; {listing.baths} Baths &middot;{" "}
                     {listing.sqft.toLocaleString()} Sqft
                   </p>
-                  <ListingCredit
-                    property={listing}
-                    className="rf-body-sm text-rf-muted mt-1"
-                  />
                 </div>
               </Link>
             </Reveal>

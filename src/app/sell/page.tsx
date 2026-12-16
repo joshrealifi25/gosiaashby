@@ -60,7 +60,7 @@ const sellerPillars = [
     number: "02",
     title: "Listing Preparation",
     description:
-      "We guide you on staging, repairs, and presentation. Every detail is considered to ensure your home shows at its absolute best from day one.",
+      "I guide you on staging, repairs, and presentation. Every detail is considered to ensure your home shows at its absolute best from day one.",
   },
   {
     number: "03",
@@ -72,7 +72,7 @@ const sellerPillars = [
     number: "04",
     title: "Expert Negotiation",
     description:
-      "Multiple offers, contingencies, inspection requests. We navigate every term with precision to protect your equity and your timeline.",
+      "Multiple offers, contingencies, inspection requests. I navigate every term with precision to protect your equity and your timeline.",
   },
 ];
 
@@ -81,7 +81,7 @@ const timeline = [
     phase: "Weeks 1 & 2",
     title: "Strategy & Preparation",
     description:
-      "Market analysis, pricing strategy, property assessment. We develop a tailored launch plan and coordinate any pre-listing improvements.",
+      "Market analysis, pricing strategy, property assessment. I develop a tailored launch plan and coordinate any pre-listing improvements.",
   },
   {
     phase: "Weeks 2 & 3",
@@ -93,13 +93,13 @@ const timeline = [
     phase: "Weeks 3 & 4",
     title: "Launch & Showings",
     description:
-      "Strategic listing launch, open houses, private showings, and targeted buyer outreach. We create urgency and generate offers.",
+      "Strategic listing launch, open houses, private showings, and targeted buyer outreach. I create urgency and generate offers.",
   },
   {
     phase: "Week 4+",
     title: "Negotiation & Close",
     description:
-      "Offer review, negotiation strategy, escrow management, and closing coordination. We handle every detail through to the finish.",
+      "Offer review, negotiation strategy, escrow management, and closing coordination. I handle every detail through to the finish.",
   },
 ];
 
@@ -159,7 +159,7 @@ export default function SellPage() {
                     Plan Your Sale
                   </Link>
                   <Link href="/properties/sold" className="rf-btn-ghost text-white border-white/30">
-                    See Our Results
+                    See My Results
                   </Link>
                 </div>
               </HorizontalReveal>
@@ -239,7 +239,7 @@ export default function SellPage() {
 
         <PageSection className="bg-rf-page" width="xl">
           <Reveal>
-            <p className="rf-eyebrow mb-4">Our Approach</p>
+            <p className="rf-eyebrow mb-4">My Approach</p>
           </Reveal>
           <Reveal delay={0.1}>
             <h2 className="rf-h2 max-w-2xl mb-16">
@@ -338,7 +338,7 @@ export default function SellPage() {
           </Reveal>
           <Reveal delay={0.1}>
             <h2 className="rf-h2 max-w-2xl mb-12">
-              What California home sellers ask us most.
+              What California home sellers ask me most.
             </h2>
           </Reveal>
           <div className="max-w-3xl space-y-4">

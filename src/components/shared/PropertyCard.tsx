@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Property } from "@/types/property";
-import { ListingCredit } from "@/components/idx/ListingCredit";
 
 export function PropertyCard({ property }: { property: Property }) {
   const isSold = property.status === "sold";
@@ -55,8 +54,14 @@ export function PropertyCard({ property }: { property: Property }) {
             <span className="w-px h-3 bg-rf-border" />
             <span>{property.sqft.toLocaleString()} Sqft</span>
           </div>
-          {/* CRMLS listing credit: same size/color as the card's body text */}
-          <ListingCredit property={property} className="text-sm text-rf-muted mt-3" />
+          {isSold && property.agent?.representation && (
+            <p className="text-xs tracking-wider uppercase text-rf-accent mt-3">
+              Represented the{" "}
+              {property.agent.representation === "both"
+                ? "buyer & seller"
+                : property.agent.representation}
+            </p>
+          )}
         </div>
       </div>
     </Link>

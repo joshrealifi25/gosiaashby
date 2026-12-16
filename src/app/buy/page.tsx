@@ -79,7 +79,7 @@ const processSteps = [
     step: "01",
     title: "Consultation & Financing",
     description:
-      "We talk through your goals, timeline and budget, and line up pre-approval so you can move quickly when the right home appears.",
+      "I start by learning your goals, timeline and budget, and help you line up pre-approval so you can move quickly when the right home appears.",
   },
   {
     step: "02",
@@ -303,7 +303,7 @@ export default function BuyPage() {
           </Reveal>
           <Reveal delay={0.1}>
             <h2 className="rf-h2 max-w-2xl mb-12">
-              What California homebuyers ask us most.
+              What California homebuyers ask me most.
             </h2>
           </Reveal>
           <div className="max-w-3xl space-y-4">

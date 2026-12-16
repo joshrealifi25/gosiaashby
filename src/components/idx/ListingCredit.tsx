@@ -10,8 +10,9 @@ import { cn } from "@/lib/utils";
  * credit is never smaller or lighter than it. Labels must say "Listing
  * Agent" / "Listing Office"; "Courtesy of" is not compliant.
  *
- * Required on every MLS listing display, for every status, including sold
- * cards and Gosia's own listings.
+ * CRMLS requires this on every MLS listing display, for every status. By
+ * Josh's call (2026-12-16) it appears only on the property detail page,
+ * not under card thumbnails, which show "Represented the ..." instead.
  */
 export function ListingCredit({
   property,

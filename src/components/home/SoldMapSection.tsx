@@ -5,7 +5,6 @@ import Link from "next/link";
 import { LineReveal } from "@/components/motion/LineReveal";
 import { Reveal } from "@/components/motion/Reveal";
 import type { SoldProperty } from "@/types/property";
-import { ListingCredit } from "@/components/idx/ListingCredit";
 
 const formatPrice = (price: number) =>
   new Intl.NumberFormat("en-US", {
@@ -51,8 +50,6 @@ function SoldCard({ property }: { property: SoldProperty }) {
           </p>
         </div>
       </div>
-      {/* CRMLS listing credit, adjacent to price (required on sold too) */}
-      <ListingCredit property={property} className="rf-body-sm text-rf-muted mt-3" />
     </Link>
   );
 }

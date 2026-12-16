@@ -75,11 +75,11 @@ export const knowBeforeYouMove: GuideTopic[] = [
 export const relocationSteps: GuideTopic[] = [
   {
     title: "A planning call",
-    body: "We talk through your timing, budget, work and school needs, and how you want to live, then narrow 13 neighborhoods down to the few worth your time.",
+    body: "I start by learning your timing, budget, work and school needs, and how you want to live, then narrow 13 neighborhoods down to the few worth your time.",
   },
   {
     title: "Financing from afar",
-    body: "Get pre-approved with a lender who knows the Los Angeles market. If you're selling a home elsewhere, we plan the order of sale and purchase so you're never stuck.",
+    body: "Get pre-approved with a lender who knows the Los Angeles market. If you're selling a home elsewhere, I'll plan the order of sale and purchase so you're never stuck.",
   },
   {
     title: "Touring, in person or on video",

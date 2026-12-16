@@ -210,7 +210,7 @@ export function ContactPageContent({
                     name="message"
                     rows={4}
                     className="w-full bg-transparent border-b border-rf-border py-3 text-rf-text focus:border-rf-accent outline-none transition-colors resize-none"
-                    placeholder="Tell us how we can help..."
+                    placeholder="Tell me how I can help..."
                   />
                 </div>
                 <div className="flex items-start gap-3">
