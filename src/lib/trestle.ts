@@ -607,7 +607,9 @@ export const getSoldProperties = cache(async (): Promise<SoldProperty[]> => {
         {
           $filter: filter,
           $select: SOLD_SELECT,
-          $expand: mediaExpand(1),
+          // Not 1: the first media item is sometimes a PDF or floor plan,
+          // which sortedPhotos drops, leaving the card with no photo.
+          $expand: mediaExpand(6),
           $orderby: "CloseDate desc",
           $top: String(SOLD_PAGE_SIZE),
           $skip: String(page * SOLD_PAGE_SIZE),
