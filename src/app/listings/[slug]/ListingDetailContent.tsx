@@ -26,11 +26,14 @@ export function ListingDetailContent({
   property,
   related,
   disclaimer,
+  back,
 }: {
   property: Property;
   related: Property[];
   /** Server-rendered CRMLS disclaimer band */
   disclaimer?: React.ReactNode;
+  /** Override the hero's back link (search results go back to /search) */
+  back?: { href: string; label: string };
 }) {
   const heroRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
@@ -73,11 +76,11 @@ export function ListingDetailContent({
               {/* Back link */}
               <Reveal>
                 <Link
-                  href={sold ? "/properties/sold" : "/listings"}
+                  href={back?.href ?? (sold ? "/properties/sold" : "/listings")}
                   className="inline-flex items-center gap-2 text-white/60 hover:text-white text-xs tracking-[0.2em] uppercase transition-colors duration-300 mb-8"
                 >
                   <span className="w-6 h-px bg-current" />
-                  {sold ? "Back to Sold" : "Back to Listings"}
+                  {back?.label ?? (sold ? "Back to Sold" : "Back to Listings")}
                 </Link>
               </Reveal>
 

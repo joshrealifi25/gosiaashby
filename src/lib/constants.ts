@@ -56,7 +56,8 @@ export const NAV_LINKS: readonly NavLink[] = [
     label: "Properties",
     href: "/listings",
     children: [
-      { label: "Current Listings", href: "/listings" },
+      { label: "Search Homes", href: "/search" },
+      { label: "My Listings", href: "/listings" },
       { label: "Sold", href: "/properties/sold" },
     ],
   },

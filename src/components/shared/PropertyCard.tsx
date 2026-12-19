@@ -4,11 +4,18 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Property } from "@/types/property";
 
-export function PropertyCard({ property }: { property: Property }) {
+export function PropertyCard({
+  property,
+  href,
+}: {
+  property: Property;
+  /** Defaults to her listing page; search results link to /homes */
+  href?: string;
+}) {
   const isSold = property.status === "sold";
 
   return (
-    <Link href={`/listings/${property.slug}`} className="group block">
+    <Link href={href ?? `/listings/${property.slug}`} className="group block">
       <div className="relative overflow-hidden bg-rf-surface transition-transform duration-500 ease-out hover:-translate-y-1">
         <div className="relative aspect-[4/3] overflow-hidden">
           <Image

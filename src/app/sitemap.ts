@@ -54,6 +54,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
+      url: `${BASE_URL}/search`,
+      lastModified: new Date(),
+      changeFrequency: "daily" as const,
+      priority: 0.8,
+    },
+    {
       url: `${BASE_URL}/mortgage-calculator`,
       lastModified: new Date("2026-12-15"),
       changeFrequency: "yearly" as const,

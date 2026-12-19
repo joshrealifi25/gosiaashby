@@ -830,3 +830,192 @@ export const getAgentStats = cache(async (): Promise<AgentStat[]> => {
     { end: active.length, prefix: "", suffix: "", label: "Active Listings" },
   ];
 });
+
+// ---------------------------------------------------------------------------
+// Home search: the whole IDX feed (every brokerage), not just her deals.
+// ---------------------------------------------------------------------------
+
+export type HomeType = "any" | "house" | "condo";
+export type SearchSort = "newest" | "price-asc" | "price-desc";
+
+export interface SearchCriteria {
+  cities?: readonly string[];
+  zips?: readonly string[];
+  minPrice?: number;
+  maxPrice?: number;
+  minBeds?: number;
+  minBaths?: number;
+  homeType?: HomeType;
+  sort?: SearchSort;
+  /** 0-based */
+  page?: number;
+}
+
+export interface SearchResult {
+  homes: Listing[];
+  total: number;
+  pageSize: number;
+}
+
+export const SEARCH_PAGE_SIZE = 24;
+const SEARCH_REVALIDATE = 900;
+
+// Cards and map pins only; the detail page fetches the full record.
+const SEARCH_SELECT = [
+  "ListingKey",
+  "ListingId",
+  "UnparsedAddress",
+  "StreetNumber",
+  "StreetName",
+  "StreetSuffix",
+  "UnitNumber",
+  "City",
+  "StateOrProvince",
+  "PostalCode",
+  "ListPrice",
+  "StandardStatus",
+  "PropertyType",
+  "BedroomsTotal",
+  "BathroomsFull",
+  "BathroomsHalf",
+  "BathroomsThreeQuarter",
+  "BathroomsTotalInteger",
+  "LivingArea",
+  "SubdivisionName",
+  "MLSAreaMajor",
+  "ListingContractDate",
+  "ListAgentFullName",
+  "ListOfficeName",
+  "Latitude",
+  "Longitude",
+  ...(IDX_CONTACT_FIELD ? [IDX_CONTACT_FIELD] : []),
+].join(",");
+
+const SUBTYPES: Record<Exclude<HomeType, "any">, string[]> = {
+  house: ["SingleFamilyResidence"],
+  condo: ["Condominium", "Townhouse"],
+};
+
+const SORTS: Record<SearchSort, string> = {
+  newest: "ListingContractDate desc,ListingKey desc",
+  "price-asc": "ListPrice asc,ListingKey asc",
+  "price-desc": "ListPrice desc,ListingKey desc",
+};
+
+/** A listing from someone else's book: no "her" agent block, credit only. */
+function mapSearchHome(p: TrestleProperty): Listing {
+  const common = mapCommon(p);
+  return {
+    ...common,
+    // Search homes live under /homes, keyed by MLS number.
+    slug: `${kebab(common.address)}-${p.ListingId ?? p.ListingKey}`,
+    status: p.StandardStatus === "Active" ? "active" : "pending",
+    listDate: p.ListingContractDate,
+  };
+}
+
+function searchFilter(c: SearchCriteria): string {
+  // Sale listings only; leases share PropertyType = "ResidentialLease".
+  // The CRMLS IDX feed already leaves out listings whose sellers opted out
+  // of internet display, so no extra display-flag filter is needed here.
+  const parts = ["StandardStatus eq 'Active'", "PropertyType eq 'Residential'"];
+  const area = [
+    ...(c.cities ?? []).map((x) => `City eq '${escapeOData(x)}'`),
+    ...(c.zips ?? []).map((z) => `PostalCode eq '${escapeOData(z)}'`),
+  ];
+  if (area.length) parts.push(`(${area.join(" or ")})`);
+  if (c.minPrice) parts.push(`ListPrice ge ${Math.floor(c.minPrice)}`);
+  if (c.maxPrice) parts.push(`ListPrice le ${Math.floor(c.maxPrice)}`);
+  if (c.minBeds) parts.push(`BedroomsTotal ge ${Math.floor(c.minBeds)}`);
+  if (c.minBaths) parts.push(`BathroomsTotalInteger ge ${Math.floor(c.minBaths)}`);
+  if (c.homeType && c.homeType !== "any") {
+    const sub = SUBTYPES[c.homeType].map((s) => `PropertySubType eq '${s}'`);
+    parts.push(`(${sub.join(" or ")})`);
+  }
+  return parts.join(" and ");
+}
+
+/** Sample-mode search over the static listings, so previews still work. */
+function searchSamples(c: SearchCriteria): SearchResult {
+  const homes = staticListings.filter(
+    (h) =>
+      (!c.minPrice || h.price >= c.minPrice) &&
+      (!c.maxPrice || h.price <= c.maxPrice) &&
+      (!c.minBeds || h.beds >= c.minBeds) &&
+      (!c.minBaths || h.baths >= c.minBaths),
+  );
+  return { homes, total: homes.length, pageSize: SEARCH_PAGE_SIZE };
+}
+
+/** Active homes for sale across the MLS that match the criteria. */
+export const searchHomes = cache(
+  async (c: SearchCriteria): Promise<SearchResult | null> => {
+    if (!isTrestleConfigured) return searchSamples(c);
+    try {
+      const token = await getToken();
+      const page = Math.max(0, Math.floor(c.page ?? 0));
+      const url =
+        `${API_BASE}/odata/Property?` +
+        new URLSearchParams({
+          $filter: searchFilter(c),
+          $select: SEARCH_SELECT,
+          $expand: mediaExpand(6),
+          $orderby: SORTS[c.sort ?? "newest"],
+          $top: String(SEARCH_PAGE_SIZE),
+          $skip: String(page * SEARCH_PAGE_SIZE),
+          $count: "true",
+        });
+      const res = await fetch(url, {
+        headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
+        next: { revalidate: SEARCH_REVALIDATE, tags: ["trestle"] },
+      });
+      if (!res.ok) {
+        throw new Error(`Trestle search failed: ${res.status} ${await res.text()}`);
+      }
+      const data = (await res.json()) as {
+        value: TrestleProperty[];
+        "@odata.count"?: number;
+      };
+      return {
+        homes: data.value.map(mapSearchHome),
+        total: data["@odata.count"] ?? data.value.length,
+        pageSize: SEARCH_PAGE_SIZE,
+      };
+    } catch (err) {
+      console.error("[trestle] home search failed:", err);
+      return null;
+    }
+  },
+);
+
+/** One home from the search, by the MLS number at the end of its slug. */
+export const getSearchHome = cache(
+  async (slug: string): Promise<Listing | undefined> => {
+    const id = slug.slice(slug.lastIndexOf("-") + 1);
+    if (!/^[A-Za-z0-9]+$/.test(id)) return undefined;
+    if (!isTrestleConfigured) {
+      return staticListings.find((h) => h.slug === slug);
+    }
+    try {
+      const status = ACTIVE_STATUSES.map((s) => `StandardStatus eq '${s}'`).join(" or ");
+      const rows = await queryProperties(
+        {
+          $filter: `(ListingId eq '${id}' or ListingKey eq '${id}') and (${status}) and PropertyType eq 'Residential'`,
+          $select: SELECT_FIELDS,
+          $expand: mediaExpand(24),
+          $top: "2",
+        },
+        SEARCH_REVALIDATE,
+        1,
+      );
+      if (!rows[0]) return undefined;
+      const home = mapSearchHome(rows[0]);
+      // Her own listing keeps her "Listed By" block.
+      if (sidesOf(rows[0]).listSlot) home.agent = ourAgent("seller");
+      return home.slug === slug ? home : undefined;
+    } catch (err) {
+      console.error(`[trestle] home lookup failed for ${slug}:`, err);
+      return undefined;
+    }
+  },
+);
